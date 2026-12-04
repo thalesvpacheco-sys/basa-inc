@@ -1,0 +1,55 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+interface Props { eyebrow: string; title: string; lead?: string; image?: ImageMetadata; imageAlt?: string; crumbs: { label: string; href?: string }[]; position?: string; compact?: boolean }
+const { eyebrow, title, lead, image, imageAlt = '', crumbs, position = '50% 50%', compact = false } = Astro.props;
+---
+<section class:list={['phero surface-deep', compact && 'phero--compact', !image && 'phero--plain']}>
+  {image && (
+    <div class="phero__media">
+      <Picture src={image} alt={imageAlt} widths={[640, 960, 1280, 1600]} sizes="(max-width: 1023px) 100vw, 50vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" style={`object-position:${position}`} />
+      <span class="phero__scrim" aria-hidden="true"></span>
+    </div>
+  )}
+  <div class="phero__inner wrap wrap--wide">
+    <Breadcrumbs items={crumbs} dark />
+    <p class="label phero__eyebrow">{eyebrow}</p>
+    <h1 class="h1 phero__title" set:html={title} />
+    <span class="baseline phero__bar" aria-hidden="true"></span>
+    {lead && <p class="lead phero__lead">{lead}</p>}
+    <slot />
+  </div>
+</section>
+<style>
+  .phero { position: relative; isolation: isolate; overflow: hidden; min-height: clamp(34rem, 26rem + 22vw, 46rem); display: flex; align-items: flex-end; }
+  .phero--compact { min-height: clamp(24rem, 20rem + 12vw, 32rem); }
+  .phero__media { position: absolute; inset: 0 0 0 auto; width: 50vw; z-index: -1; }
+  .phero__media :global(picture), .phero__media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .phero__scrim { position: absolute; inset: 0; background: linear-gradient(90deg, var(--navy-950) 0%, rgb(2 14 28 / 0.5) 26%, rgb(2 14 28 / 0) 60%), linear-gradient(0deg, rgb(2 14 28 / 0.6), transparent 40%); }
+  .phero__inner { padding-top: calc(var(--header-h) + 3.5rem); padding-bottom: clamp(3rem, 2rem + 4vw, 6rem); display: grid; gap: 1.25rem; justify-items: start; }
+  .phero__eyebrow { color: var(--basa-blue-200); margin-top: 1rem; }
+  .phero__title { max-width: 14ch; }
+  .phero--plain .phero__title { max-width: 18ch; }
+  .phero__bar { margin-block: 0.5rem; }
+  .phero__lead { color: var(--on-dark-2); }
+  :global(.js) .phero__title { animation: ph-rise 800ms var(--ease-out) 120ms both; }
+  :global(.js) .phero__bar { animation: ph-bar 900ms var(--ease-in-out) 320ms both; }
+  :global(.js) .phero__lead { animation: ph-rise 700ms var(--ease-out) 420ms both; }
+  :global(.js) .phero__media :global(img) { animation: ph-img 1100ms var(--ease-out) both; }
+  @keyframes ph-rise { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes ph-bar { from { transform: scaleX(0); } }
+  @keyframes ph-img { from { opacity: 0; transform: scale(1.05); } }
+  @media (max-width: 1023px) {
+    .phero { flex-direction: column; align-items: stretch; min-height: 0; }
+    .phero__media { position: relative; width: 100%; height: clamp(16rem, 48vw, 26rem); }
+    .phero__scrim { background: linear-gradient(0deg, var(--navy-950) 0%, rgb(2 14 28 / 0) 55%), linear-gradient(180deg, rgb(2 14 28 / 0.65), transparent 35%); }
+    .phero__inner { padding-top: 0; margin-top: -3rem; position: relative; }
+    .phero--plain .phero__inner { padding-top: calc(var(--header-h) + 2.5rem); margin-top: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .phero__title, :global(.js) .phero__lead, :global(.js) .phero__media :global(img) { animation: ph-fade 400ms ease both; }
+    :global(.js) .phero__bar { animation: none; }
+    @keyframes ph-fade { from { opacity: 0; } }
+  }
+</style>

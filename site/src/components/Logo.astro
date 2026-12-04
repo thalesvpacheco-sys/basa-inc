@@ -1,0 +1,9 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/basa-inc-logo.png';
+import logoNeg from '../assets/basa-inc-logo-negativo.png';
+interface Props { variant?: 'positivo' | 'negativo'; width?: number; class?: string; eager?: boolean }
+const { variant = 'positivo', width = 148, class: cls = '', eager = false } = Astro.props;
+const src = variant === 'negativo' ? logoNeg : logo;
+---
+<Image src={src} alt="BASA Inc" width={width} widths={[width, width * 2]} sizes={`${width}px`} class={cls} loading={eager ? 'eager' : 'lazy'} decoding="async" format="webp" quality={90} />

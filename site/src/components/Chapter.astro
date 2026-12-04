@@ -1,0 +1,9 @@
+---
+interface Props { num: string; label: string; class?: string }
+const { num, label, class: cls = '' } = Astro.props;
+---
+<p class:list={['chapter label', cls]} data-reveal>
+  <span class="chapter__num">{num}</span>
+  <span class="chapter__rule" aria-hidden="true"></span>
+  <span>{label}</span>
+</p>

@@ -1,0 +1,147 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Chapter from '../components/Chapter.astro';
+import Cta from '../components/Cta.astro';
+import { company } from '../data/site';
+import heroImg from '../assets/media/rb-rua-casas.jpg';
+import imgObra from '../assets/media/rb-rua-interna-3.jpg';
+import imgQual from '../assets/media/rb-cozinha-1.jpg';
+import imgInc from '../assets/media/rb-casas-ciclistas.jpg';
+
+const capitulos = [
+  { n: '01', t: 'Origem na engenharia', d: 'A BASA começou na engenharia. É dela que vem o domínio de cada etapa do processo, da viabilidade econômica à entrega das chaves, e o hábito de decidir com base em estudo técnico.', img: imgObra, alt: 'Rua interna de condomínio com casas e calçadas largas' },
+  { n: '02', t: 'Qualidade como gestão', d: 'As obras são executadas com qualidade e de forma sustentável, atendendo aos requisitos legais e de gestão, com melhoria contínua dos processos.', img: imgQual, alt: 'Cozinha com armários de madeira e bancada escura' },
+  { n: '03', t: 'Evolução para a incorporação', d: 'Com esse lastro técnico, a BASA passou a desenvolver os próprios empreendimentos, unindo a experiência da engenharia à visão estratégica da incorporação.', img: imgInc, alt: 'Casas térreas com crianças andando de bicicleta na rua interna' },
+];
+---
+<Base
+  title="A BASA | Engenharia e incorporação imobiliária · BASA Inc"
+  description="Conheça a BASA Inc: mais de 15 anos em Goiás e no Distrito Federal, da engenharia à incorporação imobiliária, com transparência, solidez financeira e gestão da qualidade."
+  breadcrumbs={[{ label: 'A BASA', href: 'a-basa/' }]}
+  ogImage={heroImg}
+>
+  <PageHero
+    eyebrow="A BASA"
+    title="Engenharia na origem. <strong>Incorporação na evolução.</strong>"
+    lead="Há mais de uma década e meia, a BASA Inc transforma o cenário urbano de Goiás e do Distrito Federal com um modelo de negócio pautado na transparência e na solidez financeira."
+    image={heroImg}
+    imageAlt="Rua interna com casas térreas brancas e paisagismo"
+    crumbs={[{ label: 'A BASA' }]}
+    position="50% 60%"
+  />
+
+  <section class="section statement" aria-labelledby="statement-title">
+    <div class="wrap wrap--wide grid-12">
+      <div class="statement__label"><Chapter num="01" label="Quem somos" /></div>
+      <h2 class="h2 statement__text" id="statement-title" data-reveal>
+        Acreditamos que a confiança <strong>se constrói.</strong> Por isso conhecemos e acompanhamos cada etapa, do estudo de viabilidade à entrega das chaves.
+      </h2>
+      <div class="statement__body">
+        <p class="body" data-reveal>Ao escolher um projeto BASA Inc, você conta com a experiência de uma empresa que domina cada etapa do processo. Seja para morar ou para investir, a nossa história é o lastro da sua decisão.</p>
+        <dl class="statement__facts" data-reveal style="--reveal-delay:80ms">
+          <div><dt class="label muted">Atuação</dt><dd>{company.yearsLabel}</dd></div>
+          <div><dt class="label muted">Regiões</dt><dd>{company.regions.join(' e ')}</dd></div>
+          <div><dt class="label muted">Modelo</dt><dd>Transparência e solidez financeira</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section path surface-paper-2" aria-labelledby="path-title">
+    <div class="wrap wrap--wide">
+      <div class="path__head">
+        <Chapter num="02" label="Trajetória" />
+        <h2 class="h2" id="path-title" data-reveal>Da engenharia <strong>à incorporação.</strong></h2>
+      </div>
+      <ol class="path__list" role="list">
+        {capitulos.map((c, i) => (
+          <li class:list={['path__item', i % 2 === 1 && 'path__item--flip']}>
+            <figure class="path__media media" data-reveal="mask">
+              <Picture src={c.img} alt={c.alt} widths={[480, 720, 960]} sizes="(max-width: 767px) 100vw, 40vw" formats={['avif', 'webp']} loading="lazy" />
+            </figure>
+            <div class="path__text">
+              <span class="path__n label tabular" data-reveal>{c.n}</span>
+              <h3 class="h3" data-reveal style="--reveal-delay:60ms">{c.t}</h3>
+              <span class="baseline" aria-hidden="true" data-reveal="line" style="--reveal-delay:120ms"></span>
+              <p class="body" data-reveal style="--reveal-delay:140ms">{c.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section quality surface-dark" aria-labelledby="quality-title">
+    <div class="wrap wrap--wide grid-12">
+      <div class="quality__head">
+        <Chapter num="03" label="Política de qualidade" />
+        <h2 class="sr-only" id="quality-title">Política de qualidade</h2>
+      </div>
+      <blockquote class="quality__quote" data-reveal>
+        <p>{company.qualityPolicy}</p>
+      </blockquote>
+      <ul class="quality__certs" role="list" data-reveal style="--reveal-delay:120ms">
+        {company.certifications.map((c) => <li><span>{c.name}</span><small>{c.detail}</small></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section mvv" aria-labelledby="mvv-title">
+    <div class="wrap wrap--wide">
+      <div class="mvv__head">
+        <Chapter num="04" label="Princípios" />
+        <h2 class="h2" id="mvv-title" data-reveal>Missão, visão <strong>e valores.</strong></h2>
+      </div>
+      <div class="mvv__grid">
+        {[['Missão', company.mission], ['Visão', company.vision], ['Valores', company.values]].map(([t, d], i) => (
+          <article class="mvv__item" data-reveal style={`--reveal-delay:${[0, 90, 160][i]}ms`}>
+            <span class="baseline" aria-hidden="true"></span>
+            <h3 class="label">{t}</h3>
+            <p>{d}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Cta title="Conheça os projetos <strong>da BASA.</strong>" text="Veja os empreendimentos em desenvolvimento ou fale com a nossa equipe." primary={{ href: 'empreendimentos/', label: 'Ver empreendimentos' }} />
+</Base>
+
+<style>
+  .statement__label { grid-column: 1 / span 3; }
+  .statement__text { grid-column: 4 / span 9; }
+  .statement__body { grid-column: 4 / span 9; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem 4rem; margin-top: clamp(2.5rem, 2rem + 2vw, 4rem); }
+  .statement__facts { display: grid; gap: 1.1rem; border-left: 1px solid var(--line); padding-left: 1.5rem; }
+  .statement__facts dd { font-size: 1.0625rem; margin-top: 0.2rem; }
+  .path__head { display: grid; gap: 1.5rem; margin-bottom: clamp(3rem, 2rem + 4vw, 6rem); }
+  .path__list { display: grid; gap: clamp(4rem, 3rem + 4vw, 8rem); }
+  .path__item { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 0.5rem + 1.6vw, 2.5rem); align-items: center; }
+  .path__media { grid-column: 1 / span 6; aspect-ratio: 4 / 4.4; }
+  .path__text { grid-column: 8 / span 4; display: grid; gap: 1rem; justify-items: start; }
+  .path__item--flip .path__media { grid-column: 7 / span 6; grid-row: 1; }
+  .path__item--flip .path__text { grid-column: 2 / span 4; grid-row: 1; }
+  .path__n { color: var(--basa-blue-600); }
+  .quality__head { grid-column: 1 / span 3; }
+  .quality__quote { grid-column: 4 / span 9; margin: 0; }
+  .quality__quote p { font-size: clamp(1.4rem, 1.1rem + 1.3vw, 2.35rem); font-weight: 200; line-height: 1.35; letter-spacing: -0.015em; text-wrap: pretty; }
+  .quality__certs { grid-column: 4 / span 9; display: flex; flex-wrap: wrap; gap: 1.5rem 3.5rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+  .quality__certs li { display: grid; gap: 0.25rem; }
+  .quality__certs span { font-size: 1.5rem; font-weight: 300; color: var(--basa-blue-200); }
+  .quality__certs small { font-size: 0.8125rem; color: var(--on-dark-3); }
+  .mvv__head { display: grid; gap: 1.5rem; margin-bottom: clamp(2.5rem, 2rem + 3vw, 5rem); }
+  .mvv__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem clamp(1.5rem, 1rem + 2vw, 3.5rem); }
+  .mvv__item { display: grid; gap: 1rem; align-content: start; }
+  .mvv__item .baseline { width: 3rem; height: 2px; }
+  .mvv__item .label { color: var(--basa-blue-600); }
+  .mvv__item p { font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem); font-weight: 300; line-height: 1.55; }
+  @media (max-width: 1023px) {
+    .statement__label, .statement__text, .statement__body, .quality__head, .quality__quote, .quality__certs { grid-column: 1 / -1; }
+    .statement__label, .quality__head { margin-bottom: 1.5rem; }
+    .statement__body { grid-template-columns: 1fr; }
+    .path__media, .path__item--flip .path__media { grid-column: 1 / -1; grid-row: auto; }
+    .path__text, .path__item--flip .path__text { grid-column: 1 / -1; grid-row: auto; margin-top: 2rem; }
+    .mvv__grid { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+interface Props { query: string; title: string; label?: string }
+const { query, title, label } = Astro.props;
+const src = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&t=m&z=15&output=embed&iwloc=near`;
+const link = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+---
+<div class="map" data-map data-src={src} data-title={title}>
+  <div class="map__placeholder blueprint">
+    <Icon name="pin" size={28} />
+    <p>{label ?? title}</p>
+    <div class="map__actions">
+      <button type="button" class="btn btn--primary" data-map-load>Carregar mapa</button>
+      <a class="link" href={link} target="_blank" rel="noopener">Abrir no Google Maps</a>
+    </div>
+    <p class="map__note">O mapa é fornecido pelo Google e só é carregado se você pedir.</p>
+  </div>
+</div>
+<style>
+  .map { position: relative; aspect-ratio: 16 / 10; background: var(--paper-2); border: 1px solid var(--line); overflow: hidden; }
+  .map :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .map__placeholder { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 0.9rem; text-align: center; padding: 1.5rem; color: var(--ink-2); }
+  .map__actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; justify-content: center; }
+  .map__note { font-size: 0.75rem; color: var(--ink-3); max-width: 26rem; }
+  @media (max-width: 559px) { .map { aspect-ratio: 4 / 5; } }
+</style>

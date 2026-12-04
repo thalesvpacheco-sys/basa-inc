@@ -1,0 +1,51 @@
+---
+import { url } from '../lib/url';
+---
+<div class="consent" data-consent role="region" aria-label="Preferências de cookies" hidden>
+  <div class="consent__panel">
+    <div class="consent__text">
+      <p class="consent__title">Privacidade e cookies</p>
+      <p>Usamos cookies necessários para o site funcionar. Com a sua autorização, também usamos cookies de medição e de publicidade para entender o uso do site e melhorar nossas campanhas. <a href={url('politica-de-cookies/')}>Saiba mais</a>.</p>
+    </div>
+    <div class="consent__prefs" data-consent-prefs hidden>
+      <label class="check"><input type="checkbox" checked disabled /> <span><strong>Necessários</strong> — segurança, envio de formulários e registro desta escolha. Sempre ativos.</span></label>
+      <label class="check"><input type="checkbox" data-consent-analytics /> <span><strong>Medição</strong> — estatísticas de visita (ex.: Google Analytics), sem identificar você pelo nome.</span></label>
+      <label class="check"><input type="checkbox" data-consent-ads /> <span><strong>Publicidade</strong> — medição de campanhas (ex.: Google Ads, Meta).</span></label>
+    </div>
+    <div class="consent__actions">
+      <button type="button" class="btn btn--light" data-consent-accept>Aceitar todos</button>
+      <button type="button" class="btn btn--ghost-light" data-consent-reject>Só os necessários</button>
+      <button type="button" class="consent__more" data-consent-customize aria-expanded="false">Personalizar</button>
+      <button type="button" class="btn btn--ghost-light" data-consent-save hidden>Salvar escolhas</button>
+    </div>
+  </div>
+</div>
+<style>
+  .consent {
+    position: fixed;
+    left: max(1rem, env(safe-area-inset-left));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: var(--z-consent);
+    width: min(34rem, calc(100vw - 2rem - 76px));
+    color: var(--on-dark);
+    opacity: 0; transform: translateY(12px);
+    transition: opacity 260ms var(--ease-out), transform 320ms var(--ease-out);
+  }
+  .consent[data-open] { opacity: 1; transform: none; }
+  .consent__panel { background: var(--navy-950); border: 1px solid var(--line-dark-strong); padding: 1.35rem; box-shadow: var(--shadow-2); display: grid; gap: 1rem; font-size: 0.875rem; line-height: 1.55; --line-strong: var(--line-dark-strong); }
+  .consent__title { font-weight: 500; font-size: 0.9375rem; margin-bottom: 0.35rem; }
+  .consent__text p { color: var(--on-dark-2); }
+  .consent__text .consent__title { color: var(--on-dark); }
+  .consent a { text-decoration: underline; text-underline-offset: 2px; }
+  .consent__prefs { display: grid; gap: 0.75rem; color: var(--on-dark-2); }
+  .consent__prefs input { background: transparent; border-color: var(--line-dark-strong); }
+  .consent__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+  .consent__actions .btn { min-height: 2.75rem; padding: 0.55rem 1rem; font-size: 0.8125rem; }
+  .consent__actions .btn::before { display: none; }
+  .consent__more { background: none; border: 0; color: var(--on-dark-2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 2.75rem; font-size: 0.8125rem; }
+  @media (max-width: 559px) {
+    .consent { width: auto; right: max(1rem, env(safe-area-inset-right)); }
+    .consent__actions .btn { flex: 1 1 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { .consent { transform: none; transition: opacity 200ms ease; } }
+</style>

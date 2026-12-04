@@ -1,0 +1,19 @@
+{
+  "name": "basa-inc-site",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "build:homologacao": "node --env-file=.env.homologacao node_modules/astro/bin/astro.mjs build --outDir ../deploy/site && node -e \"require('fs').copyFileSync('../deploy/.htaccess','../deploy/site/.htaccess')\""
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/poppins": "^5.3.0",
+    "astro": "^7.4.14",
+    "sharp": "^0.35.6"
+  }
+}

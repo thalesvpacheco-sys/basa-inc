@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Chapter from '../components/Chapter.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { url } from '../lib/url';
+import heroImg from '../assets/media/rb-espaco-gourmet-1.jpg';
+---
+<Base title="Fornecedores | Cadastro · BASA Inc" description="Cadastre sua empresa como fornecedora da BASA Inc: materiais, serviços de obra, projetos e consultoria. Apresente suas soluções à nossa equipe." breadcrumbs={[{ label: 'Fornecedores', href: 'fornecedores/' }]} ogImage={heroImg}>
+  <PageHero eyebrow="Fornecedores" title="Relações que <strong>sustentam projetos.</strong>" lead="A BASA valoriza relações profissionais alinhadas à qualidade, à responsabilidade e ao desenvolvimento de seus projetos. Cadastre sua empresa e apresente suas soluções à nossa equipe." image={heroImg} imageAlt="Espaço gourmet coberto com mesas de madeira" crumbs={[{ label: 'Fornecedores' }]} />
+  <section class="section">
+    <div class="wrap wrap--wide formgrid">
+      <div class="formgrid__aside">
+        <Chapter num="01" label="Cadastro" />
+        <h2 class="h2" data-reveal>Apresente <strong>a sua empresa.</strong></h2>
+        <p class="body" data-reveal style="--reveal-delay:80ms">Pedimos apenas o necessário para a primeira triagem. O cadastro é avaliado pela nossa equipe e não representa homologação, aprovação ou contratação automática.</p>
+        <p class="body" data-reveal style="--reveal-delay:120ms">Este canal é exclusivo para fornecedores. Para comprar um imóvel, use a página de <a class="inline" href={url('contato/')}>contato</a>.</p>
+      </div>
+      <div class="formcard" data-reveal style="--reveal-delay:100ms"><LeadForm tipo="fornecedor" id="form-fornecedor" /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .formgrid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 3rem clamp(2rem, 1rem + 5vw, 7rem); }
+  .formgrid__aside { display: grid; gap: 1.5rem; align-content: start; }
+  .inline { text-decoration: underline; text-underline-offset: 3px; color: var(--basa-blue-600); }
+  .formcard { background: var(--white); padding: clamp(1.5rem, 1rem + 2vw, 3rem); box-shadow: var(--shadow-1); border-top: 3px solid var(--basa-blue-600); }
+  @media (max-width: 1023px) { .formgrid { grid-template-columns: 1fr; } }
+</style>

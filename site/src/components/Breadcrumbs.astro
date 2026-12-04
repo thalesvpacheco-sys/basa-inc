@@ -1,0 +1,25 @@
+---
+import { url } from '../lib/url';
+interface Props { items: { label: string; href?: string }[]; dark?: boolean }
+const { items, dark = false } = Astro.props;
+---
+<nav aria-label="Você está em" class:list={['crumbs', dark && 'crumbs--dark']}>
+  <ol role="list">
+    <li><a href={url('')}>Início</a></li>
+    {items.map((it, i) => (
+      <li>
+        <span aria-hidden="true" class="crumbs__sep">/</span>
+        {it.href && i < items.length - 1 ? <a href={url(it.href)}>{it.label}</a> : <span aria-current="page">{it.label}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
+<style>
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.8125rem; color: var(--ink-3); }
+  .crumbs--dark ol { color: var(--on-dark-3); }
+  .crumbs li { display: inline-flex; gap: 0.4rem; }
+  .crumbs a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color 200ms ease, color 200ms ease; }
+  @media (hover: hover) and (pointer: fine) { .crumbs a:hover { text-decoration-color: currentColor; color: inherit; } }
+  .crumbs [aria-current] { color: inherit; opacity: 0.9; }
+  .crumbs--dark [aria-current] { color: var(--on-dark-2); }
+</style>

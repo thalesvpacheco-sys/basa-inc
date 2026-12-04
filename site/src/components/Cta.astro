@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+import { url } from '../lib/url';
+import { waLink, whatsappMessages } from '../data/site';
+interface Props { title?: string; text?: string; primary?: { href: string; label: string }; wa?: string }
+const { title = 'Vamos conversar sobre o seu próximo passo?', text = 'A equipe da BASA responde pelo WhatsApp ou pelo canal que você preferir.', primary = { href: 'contato/#fale', label: 'Fale com a BASA' }, wa = whatsappMessages.default } = Astro.props;
+---
+<section class="cta surface-dark">
+  <div class="wrap wrap--wide cta__grid">
+    <h2 class="h2" data-reveal set:html={title} />
+    <div class="cta__side" data-reveal style="--reveal-delay:80ms">
+      <p class="body">{text}</p>
+      <div class="cta__actions">
+        <a class="btn btn--light" href={url(primary.href)}><span>{primary.label}</span><Icon name="arrow" class="btn__arrow" /></a>
+        <a class="btn btn--ghost-light" href={waLink(wa)} target="_blank" rel="noopener" data-wa="cta-band"><Icon name="whatsapp" size={18} /><span>WhatsApp</span></a>
+      </div>
+    </div>
+  </div>
+  <span class="baseline baseline--full cta__line" aria-hidden="true" data-reveal="line"></span>
+</section>
+<style>
+  .cta { position: relative; padding-block: clamp(4rem, 3rem + 5vw, 8rem); }
+  .cta__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2rem 5rem; align-items: end; }
+  .cta__side { display: grid; gap: 1.5rem; }
+  .cta__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .cta__line { position: absolute; left: 0; bottom: 0; height: 3px; }
+  @media (max-width: 1023px) { .cta__grid { grid-template-columns: 1fr; } }
+</style>

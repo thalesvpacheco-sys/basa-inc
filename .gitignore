@@ -1,0 +1,8 @@
+node_modules/
+site/dist/
+site/.astro/
+.env
+basa-config.php
+basa-data/
+# Build antigo do terceiro (aponta para basaincorporadora.com.br). Substituído por deploy/site.
+homologacao/

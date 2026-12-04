@@ -1,0 +1,202 @@
+[
+ {
+  "teste": "página /",
+  "resultado": "OK",
+  "detalhe": "status 200, h1=1, title 57c, desc 171c, JSON-LD válidos 2/2"
+ },
+ {
+  "teste": "página /a-basa/",
+  "resultado": "OK",
+  "detalhe": "status 200, h1=1, title 57c, desc 170c, JSON-LD válidos 3/3"
+ },
+ {
+  "teste": "página /engenharia/",
+  "resultado": "OK",
+  "detalhe": "status 200, h1=1, title 59c, desc 164c, JSON-LD válidos 3/3"
+ },
+ {
+  "teste": "página /empreendimentos/",
+  "resultado": "OK",
+  "detalhe": "status 200, h1=1, title 26c, desc 170c, JSON-LD válidos 4/4"
+ },
+ {
+  "teste": "página /empreendimentos/reserva-das-brisas/",
+  "resultado": "OK",
+  "detalhe": "status 200, h1=1, title 55c, desc 159c, JSON-LD válidos 4/4"
+ },
+ {
+  "teste": "página /investidores/",
+  "resultado": "OK",
+  "detalhe": "status 200, h1=1, title 61c, desc 174c, JSON-LD válidos 3/3"
+ },
+ {
+  "teste": "página /venda-seu-terreno/",
+  "resultado": "OK",
+  "detalhe": "status 200, h1=1, title 55c, desc 163c, JSON-LD válidos 3/3"
+ },
+ {
+  "teste": "página /clientes/",
+  "resultado": "OK",
+  "detalhe": "status 200, h1=1, title 40c, desc 169c, JSON-LD válidos 3/3"
+ },
+ {
+  "teste": "página /fornecedores/",
+  "resultado": "OK",
+  "detalhe": "status 200, h1=1, title 34c, desc 143c, JSON-LD válidos 3/3"
+ },
+ {
+  "teste": "página /contato/",
+  "resultado": "OK",
+  "detalhe": "status 200, h1=1, title 29c, desc 171c, JSON-LD válidos 4/4"
+ },
+ {
+  "teste": "página /politica-de-privacidade/",
+  "resultado": "OK",
+  "detalhe": "status 200, h1=1, title 34c, desc 140c, JSON-LD válidos 3/3"
+ },
+ {
+  "teste": "página /politica-de-cookies/",
+  "resultado": "OK",
+  "detalhe": "status 200, h1=1, title 30c, desc 121c, JSON-LD válidos 3/3"
+ },
+ {
+  "teste": "titles exclusivos",
+  "resultado": "OK",
+  "detalhe": "12/12"
+ },
+ {
+  "teste": "descriptions exclusivas",
+  "resultado": "OK",
+  "detalhe": "12/12"
+ },
+ {
+  "teste": "links internos",
+  "resultado": "OK",
+  "detalhe": "12 links verificados; quebrados: []"
+ },
+ {
+  "teste": "validação: formulário vazio",
+  "resultado": "OK",
+  "detalhe": "4 mensagens; foco em \"nome\"; ex.: ['Preencha este campo.', 'Preencha este campo.']"
+ },
+ {
+  "teste": "validação: dados incorretos",
+  "resultado": "OK",
+  "detalhe": "['Informe o nome completo.', 'Informe DDD + número (10 ou 11 dígitos).', 'Confira o e-mail (ex.: nome@empresa.com.br).']"
+ },
+ {
+  "teste": "máscara de telefone",
+  "resultado": "OK",
+  "detalhe": "(62) 99999-8888"
+ },
+ {
+  "teste": "envio válido gravado + confirmação",
+  "resultado": "OK",
+  "detalhe": "status='Recebemos seu interesse. Nossa equipe entrará em contato pel', registros=1, generate_lead=1"
+ },
+ {
+  "teste": "sem dados pessoais no dataLayer",
+  "resultado": "OK",
+  "detalhe": "[{\"event\":\"generate_lead\",\"form_type\":\"lead\",\"form_id\":\"form-contato\",\"submission_id\":\"0025504b-a250-4a9f-ba26-359761ea8"
+ },
+ {
+  "teste": "sem duplicidade no reenvio",
+  "resultado": "OK",
+  "detalhe": "{'ok': True, 'id': '0025504b-a250-4a9f-ba26-359761ea89e5', 'duplicate': True}"
+ },
+ {
+  "teste": "honeypot descarta sem gravar",
+  "resultado": "OK",
+  "detalhe": ""
+ },
+ {
+  "teste": "origem externa bloqueada",
+  "resultado": "OK",
+  "detalhe": "403"
+ },
+ {
+  "teste": "GET recusado no endpoint",
+  "resultado": "OK",
+  "detalhe": "405"
+ },
+ {
+  "teste": "validação no servidor (CNPJ inválido)",
+  "resultado": "OK",
+  "detalhe": "{'ok': False, 'message': 'Confira os campos destacados.', 'errors': {'cnpj': 'CNPJ inválido.'}}"
+ },
+ {
+  "teste": "empreendimento identificado automaticamente",
+  "resultado": "OK",
+  "detalhe": "Reserva das Brisas"
+ },
+ {
+  "teste": "falha do servidor: erro honesto + dados mantidos",
+  "resultado": "OK",
+  "detalhe": "Não conseguimos enviar agora. Seus dados continuam preenchidos: tente de novo em"
+ },
+ {
+  "teste": "WhatsApp contextual na página do empreendimento",
+  "resultado": "OK",
+  "detalhe": "https://wa.me/5562999021567?text=Ol%C3%A1!%20Tenho%20interesse%20no%20empreendimento%20Reserva%20das%20Brisas%"
+ },
+ {
+  "teste": "galeria: abrir, setas e ESC",
+  "resultado": "OK",
+  "detalhe": "1 / 18 → 2 / 18, aberta após ESC: False"
+ },
+ {
+  "teste": "galeria: filtro por categoria",
+  "resultado": "OK",
+  "detalhe": "5 imagens em Lazer"
+ },
+ {
+  "teste": "nenhuma tag de terceiros antes do consentimento",
+  "resultado": "OK",
+  "detalhe": ""
+ },
+ {
+  "teste": "sem erros de console/JS no desktop",
+  "resultado": "OK",
+  "detalhe": "[]"
+ },
+ {
+  "teste": "menu mobile abre e fecha (ESC)",
+  "resultado": "OK",
+  "detalhe": ""
+ },
+ {
+  "teste": "campos com 16px (sem zoom no iOS)",
+  "resultado": "OK",
+  "detalhe": "16px"
+ },
+ {
+  "teste": "primeiro Tab = pular para o conteúdo",
+  "resultado": "OK",
+  "detalhe": "skip-link"
+ },
+ {
+  "teste": "formulário de clientes (envio + registro + evento)",
+  "resultado": "OK",
+  "detalhe": "1 registro(s), client_form_submit=1"
+ },
+ {
+  "teste": "máscara de CNPJ",
+  "resultado": "OK",
+  "detalhe": "11.222.333/0001-81"
+ },
+ {
+  "teste": "validação de URL do portfólio",
+  "resultado": "OK",
+  "detalhe": "['Informe o endereço completo, começando com https://']"
+ },
+ {
+  "teste": "formulário de fornecedores (envio + aviso de não-homologação)",
+  "resultado": "OK",
+  "detalhe": "Recebemos o cadastro da sua empresa. As informações serão avaliadas pela nossa equipe. O e"
+ },
+ {
+  "teste": "consentimento: banner, aceite salvo, não reaparece; GTM só com ID configurado",
+  "resultado": "OK",
+  "detalhe": "{\"s\": \"{\\\"analytics\\\":true,\\\"ads\\\":true,\\\"ts\\\":1796159572391}\", \"ev\": 1, \"gtm\": false}"
+ }
+]

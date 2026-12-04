@@ -1,0 +1,81 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { company, footerNav, footerService, waLink, whatsappMessages } from '../data/site';
+import { empreendimentos } from '../data/empreendimentos';
+import { url } from '../lib/url';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer surface-deep">
+  <div class="wrap wrap--wide">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <Logo variant="negativo" width={168} />
+        <p class="site-footer__about">
+          Engenharia na origem, incorporação na evolução. Há mais de 15 anos, a BASA Inc desenvolve projetos em Goiás e no Distrito Federal, da viabilidade econômica à entrega das chaves.
+        </p>
+      </div>
+      <span class="baseline baseline--full site-footer__rule" aria-hidden="true" data-reveal="line"></span>
+    </div>
+
+    <div class="site-footer__grid">
+      <nav aria-label="Institucional" class="site-footer__nav">
+        <p class="label muted">Navegação</p>
+        <ul role="list">{footerNav.map((i) => <li><a href={url(i.href)}>{i.label}</a></li>)}</ul>
+      </nav>
+      <nav aria-label="Empreendimentos" class="site-footer__nav">
+        <p class="label muted">Empreendimentos</p>
+        <ul role="list">{empreendimentos.map((e) => <li><a href={url(`empreendimentos/${e.slug}/`)}>{e.nome}</a></li>)}</ul>
+      </nav>
+      <nav aria-label="Atendimento" class="site-footer__nav">
+        <p class="label muted">Atendimento</p>
+        <ul role="list">{footerService.map((i) => <li><a href={url(i.href)}>{i.label}</a></li>)}</ul>
+      </nav>
+      <div class="site-footer__contact">
+        <p class="label muted">Contato</p>
+        <ul role="list">
+          <li><a href={waLink(whatsappMessages.default)} target="_blank" rel="noopener" data-wa="footer"><Icon name="whatsapp" size={18} /> {company.phoneDisplay}</a></li>
+          <li><a href={company.phoneHref} data-contact="phone-footer"><Icon name="phone" size={18} /> {company.phoneDisplay}</a></li>
+          <li><a href={`mailto:${company.email}`} data-contact="email-footer"><Icon name="mail" size={18} /> {company.email}</a></li>
+          <li><a href={company.social.instagram.url} target="_blank" rel="noopener"><Icon name="instagram" size={18} /> {company.social.instagram.handle}</a></li>
+          {company.social.facebook.url && <li><a href={company.social.facebook.url} target="_blank" rel="noopener"><Icon name="facebook" size={18} /> {company.social.facebook.label}</a></li>}
+          <li class="site-footer__addr"><Icon name="pin" size={18} /> <span>{company.office.street ?? company.office.label}{company.office.city && `, ${company.office.city}`}</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__legal">
+      <p>© {year} {company.legalName ?? company.name}{company.cnpj && ` · CNPJ ${company.cnpj}`}. Todos os direitos reservados.</p>
+      <ul role="list">
+        <li><a href={url('politica-de-privacidade/')}>Política de Privacidade</a></li>
+        <li><a href={url('politica-de-cookies/')}>Política de Cookies</a></li>
+        <li><button type="button" class="site-footer__consent" data-consent-open>Preferências de cookies</button></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { padding-block: clamp(4rem, 3rem + 5vw, 7.5rem) calc(2rem + env(safe-area-inset-bottom)); font-size: 0.9375rem; }
+  .site-footer__top { display: grid; gap: var(--s-7); }
+  .site-footer__brand { display: grid; grid-template-columns: auto minmax(0, 34rem); gap: var(--s-7); align-items: end; justify-content: space-between; }
+  .site-footer__about { color: var(--on-dark-2); font-weight: 300; line-height: 1.65; }
+  .site-footer__rule { height: 2px; opacity: 0.9; }
+  .site-footer__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.4fr); gap: var(--s-7) var(--s-6); margin-top: var(--s-8); }
+  .site-footer .label { margin-bottom: var(--s-4); }
+  .site-footer ul { display: grid; gap: 0.35rem; }
+  .site-footer__nav a, .site-footer__contact a { display: inline-flex; align-items: center; gap: 0.65rem; min-height: 2.2rem; color: var(--on-dark-2); transition: color 200ms ease; }
+  @media (hover: hover) and (pointer: fine) { .site-footer a:hover, .site-footer__consent:hover { color: var(--on-dark); } }
+  .site-footer__addr { display: flex; gap: 0.65rem; color: var(--on-dark-2); padding-top: 0.4rem; line-height: 1.5; }
+  .site-footer__addr :global(svg) { flex: none; margin-top: 0.15rem; }
+  .site-footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-4); margin-top: var(--s-8); padding-top: var(--s-5); border-top: 1px solid var(--line-dark); color: var(--on-dark-3); font-size: 0.8125rem; }
+  .site-footer__legal ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; }
+  .site-footer__legal a, .site-footer__consent { color: var(--on-dark-3); background: none; border: 0; padding: 0; cursor: pointer; font-size: inherit; min-height: 2rem; }
+  @media (max-width: 1023px) {
+    .site-footer__brand { grid-template-columns: 1fr; gap: var(--s-5); }
+    .site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 559px) {
+    .site-footer__grid { grid-template-columns: 1fr; gap: var(--s-6); }
+  }
+</style>

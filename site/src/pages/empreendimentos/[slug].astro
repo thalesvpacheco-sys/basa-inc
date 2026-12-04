@@ -1,0 +1,194 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Chapter from '../../components/Chapter.astro';
+import Icon from '../../components/Icon.astro';
+import Gallery from '../../components/Gallery.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
+import ArtPicture from '../../components/ArtPicture.astro';
+import { empreendimentos } from '../../data/empreendimentos';
+import { waLink, whatsappMessages } from '../../data/site';
+import { url } from '../../lib/url';
+
+export function getStaticPaths() {
+  return empreendimentos.map((e) => ({ params: { slug: e.slug }, props: { e } }));
+}
+const { e } = Astro.props as { e: (typeof empreendimentos)[number] };
+const ogImg = await getImage({ src: e.capa, width: 1200, format: 'jpg' });
+const pageUrl = new URL(url(`empreendimentos/${e.slug}/`), Astro.site).toString();
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'GatedResidenceCommunity',
+  name: e.nome,
+  url: pageUrl,
+  description: e.resumo,
+  image: new URL(ogImg.src, Astro.site).toString(),
+  address: { '@type': 'PostalAddress', addressLocality: e.cidade, addressRegion: e.uf, addressCountry: 'BR', ...(e.endereco ? { streetAddress: e.endereco } : {}) },
+  ...(e.coordenadas ? { geo: { '@type': 'GeoCoordinates', latitude: e.coordenadas.lat, longitude: e.coordenadas.lng } } : {}),
+};
+const ficha = [
+  ['Estágio', e.status],
+  ['Localização', `${e.cidade}, ${e.uf}`],
+  ['Tipo', 'Casas em condomínio fechado'],
+  ...(e.tipologia ? [['Tipologias', e.tipologia]] : []),
+  ...(e.metragens ? [['Metragens', e.metragens]] : []),
+  ...(e.unidades ? [['Unidades', String(e.unidades)]] : []),
+  ...(e.obra ? [['Obra', e.obra]] : []),
+];
+---
+<Base
+  title={e.seoTitle}
+  description={e.seoDescription}
+  breadcrumbs={[{ label: 'Empreendimentos', href: 'empreendimentos/' }, { label: e.nome, href: `empreendimentos/${e.slug}/` }]}
+  schema={[ld]}
+  ogImage={e.capa}
+  ogImageAlt={e.capaAlt}
+  waMessage={whatsappMessages.empreendimento(e.nome)}
+  waContext={e.slug}
+>
+  <section class="pd-hero surface-deep" aria-labelledby="pd-title">
+    <div class="pd-hero__media">
+      <ArtPicture wide={e.capa} tall={e.capaVertical} alt={e.capaAlt} />
+      <span class="pd-hero__scrim" aria-hidden="true"></span>
+    </div>
+    <div class="pd-hero__inner wrap wrap--wide">
+      <Breadcrumbs items={[{ label: 'Empreendimentos', href: 'empreendimentos/' }, { label: e.nome }]} dark />
+      <p class="label pd-hero__status"><span class="dot" aria-hidden="true"></span>{e.status} · {e.cidade}, {e.uf}</p>
+      <h1 class="display pd-hero__title" id="pd-title">{e.nome}</h1>
+      <span class="baseline pd-hero__bar" aria-hidden="true"></span>
+      <div class="pd-hero__ctas">
+        <a class="btn btn--light" href="#interesse"><span>Quero receber informações</span><Icon name="arrow" class="btn__arrow" /></a>
+        <a class="btn btn--ghost-light" href={waLink(whatsappMessages.empreendimento(e.nome))} target="_blank" rel="noopener" data-wa={`hero-${e.slug}`}><Icon name="whatsapp" size={18} /><span>WhatsApp</span></a>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pd-nav" aria-label="Nesta página">
+    <div class="wrap wrap--wide">
+      <ul role="list">
+        <li><a href="#apresentacao">Apresentação</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#localizacao">Localização</a></li>
+        <li><a href="#interesse">Tenho interesse</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="section pd-intro" id="apresentacao" aria-labelledby="pd-intro-title">
+    <div class="wrap wrap--wide grid-12">
+      <div class="pd-intro__text">
+        <Chapter num="01" label="Apresentação" />
+        <h2 class="h2" id="pd-intro-title" data-reveal>Casas térreas em <strong>condomínio fechado.</strong></h2>
+        {e.descricao.map((p, i) => <p class="lead" data-reveal style={`--reveal-delay:${60 + i * 60}ms`}>{p}</p>)}
+      </div>
+      <aside class="pd-intro__card" aria-label="Ficha do empreendimento" data-reveal style="--reveal-delay:120ms">
+        <dl>
+          {ficha.map(([k, v]) => <div><dt class="label muted">{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+        <p class="pd-intro__more">Plantas, metragens e condições comerciais são apresentadas pela nossa equipe. <a href="#interesse">Solicite as informações</a>.</p>
+      </aside>
+      <div class="pd-intro__features" data-reveal>
+        <p class="label muted">Representado nas perspectivas</p>
+        <ul role="list">{e.representadoNasPerspectivas.map((t) => <li><Icon name="check" size={18} /> {t}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pd-gallery surface-dark" id="galeria" aria-labelledby="pd-gallery-title">
+    <div class="wrap wrap--wide">
+      <div class="pd-gallery__head">
+        <Chapter num="02" label="Galeria" />
+        <h2 class="h2" id="pd-gallery-title" data-reveal>Por dentro do <strong>{e.nome}.</strong></h2>
+      </div>
+      <Gallery images={e.galeria} name={e.nome} />
+    </div>
+  </section>
+
+  <section class="section pd-loc" id="localizacao" aria-labelledby="pd-loc-title">
+    <div class="wrap wrap--wide pd-loc__grid">
+      <div class="pd-loc__text">
+        <Chapter num="03" label="Localização" />
+        <h2 class="h2" id="pd-loc-title" data-reveal>{e.cidade}, <strong>{e.uf}.</strong></h2>
+        <p class="body" data-reveal style="--reveal-delay:80ms">{e.endereco ?? `O ${e.nome} está em ${e.cidade}, na Região Metropolitana de Goiânia. O endereço completo é informado pela nossa equipe no atendimento.`}</p>
+      </div>
+      <div data-reveal style="--reveal-delay:120ms">
+        <MapEmbed query={e.endereco ?? `${e.cidade}, ${e.uf}`} title={`Mapa: ${e.endereco ?? e.cidade}`} label={e.endereco ?? `${e.cidade}, ${e.uf}`} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section pd-form surface-deep" id="interesse" aria-labelledby="pd-form-title">
+    <div class="wrap wrap--wide pd-form__grid">
+      <div class="pd-form__aside">
+        <Chapter num="04" label="Tenho interesse" />
+        <h2 class="h2" id="pd-form-title" data-reveal>Receba as informações do <strong>{e.nome}.</strong></h2>
+        <p class="lead" data-reveal style="--reveal-delay:80ms">Plantas, metragens e condições de pré-lançamento. Nossa equipe entra em contato pelos canais que você indicar.</p>
+      </div>
+      <div data-reveal style="--reveal-delay:120ms">
+        <LeadForm tipo="lead" id={`form-${e.slug}`} empreendimento={e.nome} dark />
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-legal">
+    <div class="wrap wrap--wide">
+      <p>Imagens meramente ilustrativas. Projeto em {e.status.toLowerCase()}: informações, áreas, itens de lazer e acabamentos estão sujeitos a alteração e ao memorial descritivo{e.registroIncorporacao ? `. Registro de incorporação: ${e.registroIncorporacao}` : ''}.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pd-hero { position: relative; isolation: isolate; min-height: min(84svh, 56vw); display: flex; align-items: flex-end; overflow: hidden; }
+  .pd-hero__media { position: absolute; inset: 0; z-index: -1; }
+  .pd-hero__media :global(picture), .pd-hero__media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 30% 55%; }
+  .pd-hero__scrim { position: absolute; inset: 0; background: linear-gradient(0deg, var(--navy-950) 0%, rgb(2 14 28 / 0.55) 35%, rgb(2 14 28 / 0.05) 70%), linear-gradient(180deg, rgb(2 14 28 / 0.55), transparent 25%); }
+  .pd-hero__inner { padding-block: calc(var(--header-h) + 2rem) clamp(3rem, 2rem + 4vw, 6rem); display: grid; gap: 1.25rem; justify-items: start; }
+  .pd-hero__status { display: inline-flex; gap: 0.6rem; align-items: center; color: var(--basa-blue-200); margin-top: 1rem; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #5aa2ea; box-shadow: 0 0 0 4px rgb(90 162 234 / 0.18); }
+  .pd-hero__bar { margin-block: 0.25rem 0.75rem; }
+  .pd-hero__ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  :global(.js) .pd-hero__media :global(img) { animation: pd-img 1300ms var(--ease-out) both; }
+  :global(.js) .pd-hero__title { animation: pd-rise 900ms var(--ease-out) 160ms both; }
+  :global(.js) .pd-hero__bar { animation: pd-bar 1000ms var(--ease-in-out) 380ms both; }
+  :global(.js) .pd-hero__ctas { animation: pd-rise 700ms var(--ease-out) 520ms both; }
+  @keyframes pd-img { from { opacity: 0; transform: scale(1.05); } }
+  @keyframes pd-rise { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes pd-bar { from { transform: scaleX(0); } }
+
+  .pd-nav { position: sticky; top: 0; z-index: 20; background: var(--white); border-bottom: 1px solid var(--line); }
+  .pd-nav ul { display: flex; gap: clamp(1.25rem, 1rem + 2vw, 3rem); overflow-x: auto; scrollbar-width: none; }
+  .pd-nav a { display: block; padding-block: 1rem; font-size: 0.875rem; color: var(--ink-2); white-space: nowrap; }
+  @media (hover: hover) and (pointer: fine) { .pd-nav a:hover { color: var(--ink); } }
+
+  .pd-intro__text { grid-column: 1 / span 7; display: grid; gap: 1.5rem; align-content: start; }
+  .pd-intro__card { grid-column: 9 / span 4; align-self: start; padding: 1.75rem; background: var(--white); border-top: 3px solid var(--basa-blue-600); box-shadow: var(--shadow-1); }
+  .pd-intro__card dl { display: grid; gap: 1.1rem; }
+  .pd-intro__card dd { margin-top: 0.2rem; font-size: 1.0625rem; }
+  .pd-intro__more { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: 0.875rem; color: var(--ink-2); }
+  .pd-intro__more a { color: var(--basa-blue-600); text-decoration: underline; text-underline-offset: 3px; }
+  .pd-intro__features { grid-column: 1 / -1; margin-top: clamp(3rem, 2rem + 3vw, 5rem); padding-top: 2rem; border-top: 1px solid var(--line-strong); display: grid; grid-template-columns: 14rem 1fr; gap: 1.5rem; }
+  .pd-intro__features ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0.85rem 2rem; }
+  .pd-intro__features li { display: flex; gap: 0.6rem; align-items: center; }
+  .pd-intro__features :global(svg) { color: var(--basa-blue-600); flex: none; }
+
+  .pd-gallery__head { display: grid; gap: 1.5rem; margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+  .pd-loc__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 3rem clamp(2rem, 1rem + 5vw, 6rem); align-items: center; }
+  .pd-loc__text { display: grid; gap: 1.5rem; }
+  .pd-form__grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 3rem clamp(2rem, 1rem + 5vw, 7rem); }
+  .pd-form__aside { display: grid; gap: 1.5rem; align-content: start; }
+  .pd-legal { padding-block: 2rem; background: var(--navy-950); color: var(--on-dark-3); font-size: 0.8125rem; line-height: 1.6; border-top: 1px solid var(--line-dark); }
+  @media (max-width: 1023px) {
+    .pd-intro__text, .pd-intro__card { grid-column: 1 / -1; }
+    .pd-intro__card { margin-top: 2.5rem; }
+    .pd-intro__features { grid-template-columns: 1fr; }
+    .pd-loc__grid, .pd-form__grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 767px) { .pd-hero { min-height: 78svh; } .pd-hero__media :global(img) { object-position: 25% 60%; } .pd-hero__ctas .btn { flex: 1 1 100%; } }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .pd-hero__media :global(img), :global(.js) .pd-hero__title, :global(.js) .pd-hero__ctas { animation: pd-fade 400ms ease both; }
+    :global(.js) .pd-hero__bar { animation: none; }
+    @keyframes pd-fade { from { opacity: 0; } }
+  }
+</style>

@@ -1,0 +1,44 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { company } from '../data/site';
+import { url } from '../lib/url';
+---
+<LegalPage title="Política de Privacidade" seoTitle="Política de Privacidade | BASA Inc" description="Como a BASA Inc coleta, usa, armazena e protege os dados pessoais enviados pelo site, de acordo com a Lei Geral de Proteção de Dados (LGPD)." slug="politica-de-privacidade/" updated="01/12/2026">
+  <p>Esta política explica como a {company.legalName ?? company.name}{company.cnpj ? `, inscrita no CNPJ ${company.cnpj},` : ''} trata os dados pessoais de quem visita este site e entra em contato conosco, de acordo com a Lei nº 13.709/2018 (LGPD).</p>
+
+  <h2>1. Quais dados coletamos</h2>
+  <ul>
+    <li><strong>Dados que você informa nos formulários:</strong> nome, telefone/WhatsApp, e-mail, empreendimento de interesse e a mensagem. Conforme o formulário, também: unidade e assunto (clientes); cidade, localização e área do terreno (venda de terreno); razão social, CNPJ, segmento e site (fornecedores).</li>
+    <li><strong>Dados de origem do contato:</strong> página em que o formulário foi enviado, site de origem (referrer) e parâmetros de campanha (UTM), para sabermos como você chegou até nós.</li>
+    <li><strong>Dados técnicos:</strong> endereço IP (guardado de forma resumida para proteção contra spam e abuso), data e hora do envio.</li>
+    <li><strong>Cookies e tecnologias semelhantes:</strong> veja a <a href={url('politica-de-cookies/')}>Política de Cookies</a>. Cookies de medição e publicidade só são usados com a sua autorização.</li>
+  </ul>
+
+  <h2>2. Para que usamos</h2>
+  <ul>
+    <li>Responder à sua solicitação e prestar o atendimento pedido (execução de procedimentos preliminares a contrato e atendimento a pedidos do titular).</li>
+    <li>Encaminhar solicitações de clientes à equipe responsável.</li>
+    <li>Avaliar cadastros de fornecedores e terrenos apresentados.</li>
+    <li>Enviar novidades sobre lançamentos, somente se você marcar essa opção (consentimento, que pode ser retirado a qualquer momento).</li>
+    <li>Medir e melhorar o site e as campanhas, somente com a sua autorização de cookies.</li>
+    <li>Prevenir fraudes, spam e uso indevido do site (legítimo interesse).</li>
+  </ul>
+
+  <h2>3. Com quem compartilhamos</h2>
+  <p>Os dados podem ser tratados por fornecedores que nos ajudam a operar o atendimento, como hospedagem do site, e-mail e sistema de gestão de relacionamento com clientes (CRM), sempre para as finalidades acima. Não vendemos dados pessoais. Também podemos compartilhar dados quando a lei exigir.</p>
+
+  <h2>4. Por quanto tempo guardamos</h2>
+  <p>Pelo tempo necessário para o atendimento e para o cumprimento de obrigações legais. Contatos que não evoluírem para uma relação comercial são eliminados ou anonimizados quando deixarem de ser necessários.</p>
+
+  <h2>5. Segurança</h2>
+  <p>Usamos conexão criptografada (HTTPS), validação dos dados no servidor, armazenamento fora da área pública do site e acesso restrito às pessoas que precisam dos dados para o atendimento.</p>
+
+  <h2>6. Seus direitos</h2>
+  <p>Você pode pedir a confirmação do tratamento, o acesso, a correção, a anonimização, a portabilidade ou a eliminação dos seus dados, informações sobre compartilhamento e a revogação do consentimento, nos termos do art. 18 da LGPD.</p>
+
+  <h2>7. Como falar conosco</h2>
+  <p>Para exercer seus direitos ou tirar dúvidas sobre esta política, escreva para <a href={`mailto:${company.email}?subject=Privacidade`}>{company.email}</a> ou fale pelo telefone {company.phoneDisplay}.</p>
+
+  <h2>8. Alterações</h2>
+  <p>Esta política pode ser atualizada. A data da versão vigente está no topo desta página.</p>
+</LegalPage>

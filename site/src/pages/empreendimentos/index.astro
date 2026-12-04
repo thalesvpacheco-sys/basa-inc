@@ -1,0 +1,88 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Chapter from '../../components/Chapter.astro';
+import Icon from '../../components/Icon.astro';
+import Cta from '../../components/Cta.astro';
+import { empreendimentos } from '../../data/empreendimentos';
+import { url } from '../../lib/url';
+import heroImg from '../../assets/media/rb-rua-pet-park.jpg';
+
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Empreendimentos BASA Inc',
+  itemListElement: empreendimentos.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.nome, url: new URL(url(`empreendimentos/${e.slug}/`), Astro.site).toString() })),
+};
+---
+<Base
+  title="Empreendimentos | BASA Inc"
+  description="Conheça os empreendimentos da BASA Inc em Goiás: projetos que unem a experiência da engenharia à visão estratégica da incorporação. Reserva das Brisas, em Senador Canedo."
+  breadcrumbs={[{ label: 'Empreendimentos', href: 'empreendimentos/' }]}
+  schema={[itemList]}
+  ogImage={heroImg}
+>
+  <PageHero
+    eyebrow="Empreendimentos"
+    title="Projetos pensados <strong>para durar.</strong>"
+    lead="Os empreendimentos da BASA Inc unem a experiência da engenharia à visão estratégica da incorporação, com eficiência, segurança e atenção ao uso real dos espaços."
+    image={heroImg}
+    imageAlt="Rua interna do Reserva das Brisas com casas, área verde e pet park"
+    crumbs={[{ label: 'Empreendimentos' }]}
+    position="40% 55%"
+  />
+
+  <section class="section list" aria-labelledby="list-title">
+    <div class="wrap wrap--wide">
+      <div class="list__head">
+        <Chapter num="01" label="Portfólio" />
+        <h2 class="h2" id="list-title" data-reveal>{empreendimentos.length === 1 ? 'Em pré-lançamento' : 'Nossos empreendimentos'}</h2>
+      </div>
+
+      <ul class="projects" role="list">
+        {empreendimentos.map((e) => (
+          <li class="project">
+            <a class="project__link" href={url(`empreendimentos/${e.slug}/`)} data-track-item={e.nome}>
+              <figure class="project__media media" data-reveal="mask">
+                <Picture src={e.capa} alt={e.capaAlt} widths={[640, 960, 1280, 1600]} sizes="(max-width: 1023px) 100vw, 66vw" formats={['avif', 'webp']} loading="lazy" />
+              </figure>
+              <div class="project__info">
+                <p class="label project__status"><span class="dot" aria-hidden="true"></span>{e.status}</p>
+                <h3 class="project__name">{e.nome}</h3>
+                <p class="project__place"><Icon name="pin" size={18} /> {e.cidade}, {e.uf}</p>
+                <p class="body">{e.resumo}</p>
+                <span class="link">Conheça o empreendimento <Icon name="arrow" class="btn__arrow" /></span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="caption">Imagens meramente ilustrativas.</p>
+    </div>
+  </section>
+
+  <Cta title="Tem um terreno <strong>para o próximo projeto?</strong>" text="A BASA avalia áreas em Goiânia, Aparecida de Goiânia e Senador Canedo, por compra direta ou permuta." primary={{ href: 'venda-seu-terreno/', label: 'Apresente seu terreno' }} />
+</Base>
+
+<style>
+  .list__head { display: grid; gap: 1.5rem; margin-bottom: clamp(2.5rem, 2rem + 3vw, 5rem); }
+  .project__link { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 0.5rem + 1.6vw, 2.5rem); align-items: end; }
+  .project__media { grid-column: 1 / span 8; aspect-ratio: 16 / 9; }
+  .project__info { grid-column: 9 / span 4; display: grid; gap: 1rem; justify-items: start; padding-bottom: 0.5rem; }
+  .project__status { display: inline-flex; gap: 0.6rem; align-items: center; color: var(--basa-blue-600); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--basa-blue-500); box-shadow: 0 0 0 4px rgb(0 95 184 / 0.15); }
+  .project__name { font-size: clamp(2.25rem, 1.5rem + 3vw, 4.5rem); font-weight: 200; line-height: 1; letter-spacing: var(--track-display); }
+  .project__place { display: inline-flex; gap: 0.5rem; align-items: center; color: var(--ink-2); }
+  .project__media :global(img) { transition: transform 900ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) {
+    .project__link:hover .project__media :global(img) { transform: scale(1.03); }
+    .project__link:hover .link::after { opacity: 1; }
+  }
+  .caption { margin-top: 1.5rem; }
+  @media (max-width: 1023px) {
+    .project__media, .project__info { grid-column: 1 / -1; }
+    .project__info { margin-top: 2rem; }
+    .project__media { aspect-ratio: 4 / 3; }
+  }
+</style>

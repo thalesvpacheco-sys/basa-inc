@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Chapter from '../components/Chapter.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { url } from '../lib/url';
+import MapEmbed from '../components/MapEmbed.astro';
+import Icon from '../components/Icon.astro';
+import { company, waLink, whatsappMessages } from '../data/site';
+const contactLd = { '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contato · BASA Inc', about: { '@type': 'Organization', name: company.name, email: company.email, telephone: '+55 62 99902-1567' } };
+---
+<Base title="Contato | Fale com a BASA Inc" description="Fale com a BASA Inc pelo WhatsApp (62) 99902-1567, pelo e-mail contato@basainc.com.br ou pelo formulário. Atendimento comercial, clientes, fornecedores e trabalhe conosco." breadcrumbs={[{ label: 'Contato', href: 'contato/' }]} schema={[contactLd]} waMessage={whatsappMessages.contato} waContext="contato">
+  <PageHero eyebrow="Contato" title="Fale com <strong>a BASA.</strong>" lead="Escolha o canal que preferir. Respondemos pelo meio que você indicar." crumbs={[{ label: 'Contato' }]} compact />
+
+  <section class="section">
+    <div class="wrap wrap--wide channels">
+      <a class="channel" href={waLink(whatsappMessages.contato)} target="_blank" rel="noopener" data-wa="contato-card" data-reveal>
+        <Icon name="whatsapp" size={28} /><span class="label muted">WhatsApp</span><strong>{company.phoneDisplay}</strong><span class="channel__go">Iniciar conversa <Icon name="arrow" size={16} /></span>
+      </a>
+      <a class="channel" href={company.phoneHref} data-contact="phone-contato" data-reveal style="--reveal-delay:70ms">
+        <Icon name="phone" size={28} /><span class="label muted">Telefone</span><strong>{company.phoneDisplay}</strong><span class="channel__go">Ligar <Icon name="arrow" size={16} /></span>
+      </a>
+      <a class="channel" href={`mailto:${company.email}`} data-contact="email-contato" data-reveal style="--reveal-delay:130ms">
+        <Icon name="mail" size={28} /><span class="label muted">E-mail</span><strong>{company.email}</strong><span class="channel__go">Escrever <Icon name="arrow" size={16} /></span>
+      </a>
+      <a class="channel" href={company.social.instagram.url} target="_blank" rel="noopener" data-reveal style="--reveal-delay:180ms">
+        <Icon name="instagram" size={28} /><span class="label muted">Instagram</span><strong>{company.social.instagram.handle}</strong><span class="channel__go">Seguir <Icon name="arrow" size={16} /></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section surface-deep" id="fale">
+    <div class="wrap wrap--wide formgrid">
+      <div class="formgrid__aside">
+        <Chapter num="01" label="Formulário" />
+        <h2 class="h2" data-reveal>Envie <strong>uma mensagem.</strong></h2>
+        <p class="lead" data-reveal style="--reveal-delay:80ms">Para interesse em empreendimentos, dúvidas e oportunidades. Clientes e fornecedores têm canais próprios: <a href={url('clientes/')}>área do cliente</a> e <a href={url('fornecedores/')}>cadastro de fornecedores</a>.</p>
+      </div>
+      <div data-reveal style="--reveal-delay:120ms"><LeadForm tipo="lead" id="form-contato" dark /></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap wrap--wide office">
+      <div class="office__text">
+        <Chapter num="02" label="Escritório" />
+        <h2 class="h2" data-reveal>{company.office.label}</h2>
+        {company.office.street && <p class="body">{company.office.street}{company.office.city && `, ${company.office.city}`}</p>}
+        {company.hours && <p class="body">{company.hours}</p>}
+        <div class="office__work" id="trabalhe-conosco" data-reveal style="--reveal-delay:100ms">
+          <h3 class="h3">Trabalhe conosco</h3>
+          <p class="body">Quer fazer parte da equipe da BASA? Envie seu currículo para <a href={`mailto:${company.email}?subject=Trabalhe%20conosco`}>{company.email}</a> com o assunto “Trabalhe conosco”.</p>
+        </div>
+      </div>
+      <div data-reveal style="--reveal-delay:120ms"><MapEmbed query={company.office.mapQuery} title={`Mapa: ${company.office.label}`} label={company.office.label} /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .channels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); }
+  .channel { display: grid; gap: 0.5rem; align-content: start; padding: 2rem 1.5rem 2rem 0; border-right: 1px solid var(--line); transition: color 200ms ease; }
+  .channel + .channel { padding-left: 1.5rem; }
+  .channel:last-child { border-right: 0; }
+  .channel :global(svg:first-child) { color: var(--basa-blue-600); margin-bottom: 0.75rem; }
+  .channel strong { font-weight: 400; font-size: clamp(1.05rem, 1rem + 0.4vw, 1.3rem); word-break: break-word; }
+  .channel__go { display: inline-flex; gap: 0.4rem; align-items: center; margin-top: 0.75rem; font-size: 0.875rem; color: var(--ink-3); }
+  @media (hover: hover) and (pointer: fine) { .channel:hover .channel__go { color: var(--basa-blue-600); } }
+  .formgrid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 3rem clamp(2rem, 1rem + 5vw, 7rem); }
+  .formgrid__aside { display: grid; gap: 1.5rem; align-content: start; }
+  .formgrid__aside a { text-decoration: underline; text-underline-offset: 3px; }
+  .office { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 3rem clamp(2rem, 1rem + 5vw, 6rem); }
+  .office__text { display: grid; gap: 1.25rem; align-content: start; }
+  .office__work { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--line); display: grid; gap: 0.75rem; }
+  .office__work a { color: var(--basa-blue-600); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 1023px) { .channels { grid-template-columns: repeat(2, minmax(0, 1fr)); } .channel:nth-child(2) { border-right: 0; } .channel:nth-child(3) { padding-left: 0; } .channel:nth-child(n+3) { border-top: 1px solid var(--line); } .formgrid, .office { grid-template-columns: 1fr; } }
+  @media (max-width: 559px) { .channels { grid-template-columns: 1fr; } .channel, .channel + .channel { padding-left: 0; border-right: 0; border-top: 1px solid var(--line); } }
+</style>

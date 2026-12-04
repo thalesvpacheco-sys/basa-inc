@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Chapter from '../components/Chapter.astro';
+import LeadForm from '../components/LeadForm.astro';
+import Icon from '../components/Icon.astro';
+import { company, waLink, whatsappMessages } from '../data/site';
+---
+<Base title="Área do cliente | Atendimento · BASA Inc" description="Já é cliente da BASA Inc? Envie sua solicitação sobre contrato, financeiro, documentação ou acompanhamento do empreendimento e ela será encaminhada à equipe responsável." breadcrumbs={[{ label: 'Área do cliente', href: 'clientes/' }]} waMessage={whatsappMessages.contato} waContext="clientes">
+  <PageHero eyebrow="Área do cliente" title="Atendimento para quem <strong>já é BASA.</strong>" lead="Identifique-se e descreva a sua solicitação. Ela é registrada e encaminhada à equipe responsável." crumbs={[{ label: 'Área do cliente' }]} compact />
+
+  <section class="section">
+    <div class="wrap wrap--wide formgrid">
+      <div class="formgrid__aside">
+        <Chapter num="01" label="Como funciona" />
+        <ol class="howto" role="list">
+          <li data-reveal><span class="tabular">01</span><p>Informe seus dados e o empreendimento.</p></li>
+          <li data-reveal style="--reveal-delay:70ms"><span class="tabular">02</span><p>Escolha o assunto e descreva o que você precisa.</p></li>
+          <li data-reveal style="--reveal-delay:130ms"><span class="tabular">03</span><p>A solicitação é registrada e encaminhada à equipe responsável, que retorna pelos contatos informados.</p></li>
+        </ol>
+        <div class="direct" data-reveal style="--reveal-delay:160ms">
+          <p class="label muted">Prefere falar agora?</p>
+          <a href={waLink(whatsappMessages.contato)} target="_blank" rel="noopener" data-wa="clientes"><Icon name="whatsapp" /> {company.phoneDisplay}</a>
+          <a href={`mailto:${company.email}`} data-contact="email-clientes"><Icon name="mail" /> {company.email}</a>
+        </div>
+      </div>
+      <div class="formcard" data-reveal style="--reveal-delay:100ms"><LeadForm tipo="cliente" id="form-cliente" /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .formgrid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 3rem clamp(2rem, 1rem + 5vw, 7rem); }
+  .formgrid__aside { display: grid; gap: 2rem; align-content: start; }
+  .howto { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .howto li { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding-block: 1.1rem; border-bottom: 1px solid var(--line); }
+  .howto span { color: var(--basa-blue-600); font-weight: 500; }
+  .direct { display: grid; gap: 0.6rem; }
+  .direct a { display: inline-flex; gap: 0.65rem; align-items: center; min-height: 2.5rem; }
+  .formcard { background: var(--white); padding: clamp(1.5rem, 1rem + 2vw, 3rem); box-shadow: var(--shadow-1); border-top: 3px solid var(--basa-blue-600); }
+  @media (max-width: 1023px) { .formgrid { grid-template-columns: 1fr; } }
+</style>

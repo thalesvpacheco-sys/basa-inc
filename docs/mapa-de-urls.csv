@@ -1,0 +1,18 @@
+URL antiga,Página,Title antigo,URL nova,Status,Redirecionamento 301 necessário,Observação
+https://basaincorporadora.com.br/,Página Inicial,Basa Inc,/,200 (mantém),Não,Home reconstruída
+https://basaincorporadora.com.br/sobre-nos/,Sobre Nós,Sobre Nós – Basa Inc,/a-basa/,301,Sim,"Conteúdo institucional preservado e ampliado (história, política de qualidade, missão, visão, valores, certificações)"
+https://basaincorporadora.com.br/empreendimentos/,Empreendimentos,Empreendimentos – Basa Inc,/empreendimentos/,200 (mantém),Não,Mesma URL; vitrine com o único empreendimento publicado
+https://basaincorporadora.com.br/reserva-das-brisas/,Reserva das Brisas,Reserva das Brisas – Basa Inc,/empreendimentos/reserva-das-brisas/,301,Sim,Página individual indexável com galeria categorizada
+https://basaincorporadora.com.br/area-do-investidor/,Área do Investidor,Área do Investidor – Basa Inc,/investidores/,301,Sim,Programas reais: pré-lançamento e parceiro de aporte
+https://basaincorporadora.com.br/venda-seu-terreno/,Venda seu Terreno,Venda seu Terreno – Basa Inc,/venda-seu-terreno/,200 (mantém),Não,"Mesma URL, agora com formulário de apresentação de terreno"
+https://basaincorporadora.com.br/contatos/,Contatos (title: Trabalhe Conosco),Trabalhe Conosco – Basa Inc,/contato/,301,Sim,Contato + mapa + trabalhe conosco (âncora /contato/#trabalhe-conosco)
+https://basaincorporadora.com.br/area-do-corretor/,Área do Corretor,Área do Corretor – Basa Inc,/contato/,301,Sim,Página original sem conteúdo (só o título). Redireciona para contato até a BASA definir o conteúdo (pendência)
+https://basaincorporadora.com.br/privacy-policy/,Política de Privacidade,Política de Privacidade – Basa Inc,/politica-de-privacidade/,301,Sim,Texto reescrito para os tratamentos reais do site; validação jurídica pendente
+(nova),Engenharia,—,/engenharia/,nova,—,"Origem técnica: da viabilidade à entrega das chaves, política de qualidade, ISO 9001 e PBQP-H (conforme site original)"
+(nova),Clientes,—,/clientes/,nova,—,Atendimento ao cliente (fluxo separado de vendas)
+(nova),Fornecedores,—,/fornecedores/,nova,—,Cadastro de fornecedores (fluxo separado de vendas)
+(nova),Política de Cookies,—,/politica-de-cookies/,nova,—,Exigida pelo banner de consentimento
+https://basaincorporadora.com.br/wp-sitemap.xml,Sitemap do WordPress,—,/sitemap-index.xml,301,Sim,Sitemap novo gerado no build
+https://basaincorporadora.com.br/wp-sitemap-*.xml,Sitemaps parciais do WordPress (inclui usuários),—,/sitemap-index.xml,301,Sim,O sitemap de usuários do WordPress expunha nomes de usuário; deixa de existir
+"/wp-admin/, /wp-login.php, /wp-json/, /xmlrpc.php",Áreas do WordPress,—,—,410 (Gone),Não,Sinaliza aos buscadores e robôs que essas rotas não existem mais
+"http://, www.",Variações de protocolo e domínio,—,https://basaincorporadora.com.br/…,301,Sim,Canonical único: HTTPS sem www e com barra final

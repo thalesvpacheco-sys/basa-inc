@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Chapter from '../components/Chapter.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { whatsappMessages } from '../data/site';
+import heroImg from '../assets/media/rb-piscina.jpg';
+const programas = [
+  { n: '01', t: 'Compra na fase de pré-lançamento', p: ['Para quem identifica oportunidades antes que virem tendência, a BASA disponibiliza unidades exclusivas de seus empreendimentos com condições diferenciadas de pré-lançamento.', 'Essas oportunidades são apresentadas antes do lançamento oficial de cada projeto, permitindo uma entrada estratégica. Para conhecer as condições, fale com a nossa equipe.'] },
+  { n: '02', t: 'Parceria de aporte', p: ['A habitação atrai investidores de diferentes áreas, impulsionados por incentivos governamentais. Sem experiência na execução de obras, porém, uma boa oportunidade pode virar prejuízo quando não há gestão adequada.', 'Nesse modelo, a BASA atua como parceira estratégica e assume a construção com experiência e responsabilidade. O investidor entra com o aporte financeiro e participa dos resultados ao final do empreendimento, de forma proporcional ao valor investido.'] },
+];
+---
+<Base title="Investidores | Pré-lançamento e parceria de aporte · BASA Inc" description="Oportunidades da BASA Inc para investidores: compra de unidades na fase de pré-lançamento e parceria de aporte com participação proporcional nos resultados do empreendimento." breadcrumbs={[{ label: 'Investidores', href: 'investidores/' }]} ogImage={heroImg} waMessage={whatsappMessages.investidor} waContext="investidores">
+  <PageHero eyebrow="Área do investidor" title="Oportunidades para quem <strong>enxerga antes.</strong>" lead="Duas formas de investir com a BASA: unidades em pré-lançamento ou parceria de aporte em um empreendimento." image={heroImg} imageAlt="Piscina com deck de madeira em área de lazer" crumbs={[{ label: 'Investidores' }]} position="50% 70%" />
+
+  <section class="section progs">
+    <div class="wrap wrap--wide">
+      {programas.map((pr) => (
+        <article class="prog grid-12">
+          <div class="prog__head">
+            <Chapter num={pr.n} label="Programa" />
+            <h2 class="h2" data-reveal>{pr.t}</h2>
+          </div>
+          <div class="prog__body">{pr.p.map((t, i) => <p class="body" data-reveal style={`--reveal-delay:${60 + i * 60}ms`}>{t}</p>)}</div>
+        </article>
+      ))}
+      <p class="progs__note">As condições de cada oportunidade são apresentadas individualmente pela equipe da BASA. Investimentos imobiliários envolvem riscos; rentabilidade passada ou estimada não é garantia de resultado futuro.</p>
+    </div>
+  </section>
+
+  <section class="section surface-deep" id="fale">
+    <div class="wrap wrap--wide formgrid">
+      <div class="formgrid__aside">
+        <Chapter num="03" label="Fale com a equipe" />
+        <h2 class="h2" data-reveal>Quero conhecer <strong>as condições.</strong></h2>
+        <p class="lead" data-reveal style="--reveal-delay:80ms">Deixe seus contatos e a nossa equipe apresenta as oportunidades disponíveis no momento.</p>
+      </div>
+      <div data-reveal style="--reveal-delay:120ms"><LeadForm tipo="investidor" id="form-investidor" dark /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .prog { padding-block: clamp(2.5rem, 2rem + 3vw, 5rem); border-top: 1px solid var(--line-strong); }
+  .prog:first-child { border-top: 0; padding-top: 0; }
+  .prog__head { grid-column: 1 / span 5; display: grid; gap: 1.25rem; align-content: start; }
+  .prog__body { grid-column: 7 / span 6; display: grid; gap: 1rem; }
+  .prog__body .body { max-width: none; font-size: 1.0625rem; }
+  .progs__note { margin-top: 2rem; font-size: 0.8125rem; color: var(--ink-3); max-width: 52rem; }
+  .formgrid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 3rem clamp(2rem, 1rem + 5vw, 7rem); }
+  .formgrid__aside { display: grid; gap: 1.5rem; align-content: start; }
+  @media (max-width: 1023px) { .prog__head, .prog__body { grid-column: 1 / -1; } .prog__body { margin-top: 1.5rem; } .formgrid { grid-template-columns: 1fr; } }
+</style>

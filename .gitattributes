@@ -1,0 +1,4 @@
+* text=auto
+.htaccess text eol=lf
+*.yml text eol=lf
+*.php text eol=lf

@@ -1,0 +1,161 @@
+---
+/**
+ * Formulário único com variações por tipo. Validação no navegador (UX) e,
+ * obrigatoriamente, no servidor (public/api/enviar.php).
+ * Tipos: lead (comercial) · investidor · terreno · cliente · fornecedor
+ */
+import Icon from './Icon.astro';
+import { empreendimentos } from '../data/empreendimentos';
+import { integrations, waLink, whatsappMessages } from '../data/site';
+import { url } from '../lib/url';
+
+type Tipo = 'lead' | 'investidor' | 'terreno' | 'cliente' | 'fornecedor';
+interface Props { tipo?: Tipo; id?: string; empreendimento?: string; submitLabel?: string; dark?: boolean; compact?: boolean }
+const { tipo = 'lead', id = `form-${tipo}`, empreendimento, submitLabel, dark = false, compact = false } = Astro.props;
+const uid = id;
+const label = submitLabel ?? ({ lead: 'Quero receber mais informações', investidor: 'Quero conhecer as condições', terreno: 'Apresentar meu terreno', cliente: 'Enviar solicitação', fornecedor: 'Enviar cadastro' } as const)[tipo];
+const endpoint = integrations.formEndpoint.startsWith('http') ? integrations.formEndpoint : url(integrations.formEndpoint);
+const assuntosCliente = ['Atendimento geral', 'Contrato e documentação', 'Financeiro', 'Acompanhamento de obra', 'Outros assuntos'];
+const segmentos = ['Materiais de construção', 'Serviços de obra / empreiteiras', 'Projetos e consultoria', 'Instalações (elétrica, hidráulica, climatização)', 'Esquadrias, vidros e metais', 'Revestimentos e acabamentos', 'Equipamentos e locação', 'Serviços administrativos', 'Outro'];
+const ufs = ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
+const waMsg = tipo === 'terreno' ? whatsappMessages.terreno : tipo === 'investidor' ? whatsappMessages.investidor : empreendimento ? whatsappMessages.empreendimento(empreendimento) : whatsappMessages.contato;
+---
+<form class:list={['lead-form', compact && 'lead-form--compact']} id={uid} action={endpoint} method="post" novalidate data-form data-tipo={tipo} data-empreendimento={empreendimento ?? ''}>
+  <input type="hidden" name="tipo" value={tipo} />
+  <input type="hidden" name="submission_id" value="" data-submission-id />
+  <input type="hidden" name="t0" value="" data-t0 />
+  <input type="hidden" name="pagina" value="" data-page />
+  <input type="hidden" name="referrer" value="" data-referrer />
+  <input type="hidden" name="utm_source" value="" data-utm="utm_source" />
+  <input type="hidden" name="utm_medium" value="" data-utm="utm_medium" />
+  <input type="hidden" name="utm_campaign" value="" data-utm="utm_campaign" />
+  <input type="hidden" name="utm_content" value="" data-utm="utm_content" />
+  <input type="hidden" name="utm_term" value="" data-utm="utm_term" />
+  <input type="hidden" name="gclid" value="" data-utm="gclid" />
+  <input type="hidden" name="fbclid" value="" data-utm="fbclid" />
+  <div class="hp-field" aria-hidden="true">
+    <label for={`${uid}-website`}>Não preencha este campo</label>
+    <input type="text" id={`${uid}-website`} name="website" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="lead-form__grid">
+    {tipo === 'fornecedor' ? (
+      <>
+        <div class="field span-2"><label class="field__label" for={`${uid}-razao`}>Razão social <span class="req">*</span></label><input class="input" id={`${uid}-razao`} name="razao_social" required maxlength="160" autocomplete="organization" /><p class="field__error" aria-live="polite"></p></div>
+        <div class="field"><label class="field__label" for={`${uid}-fantasia`}>Nome fantasia</label><input class="input" id={`${uid}-fantasia`} name="nome_fantasia" maxlength="160" /><p class="field__error" aria-live="polite"></p></div>
+        <div class="field"><label class="field__label" for={`${uid}-cnpj`}>CNPJ <span class="req">*</span></label><input class="input" id={`${uid}-cnpj`} name="cnpj" required inputmode="numeric" placeholder="00.000.000/0000-00" data-mask="cnpj" maxlength="18" /><p class="field__error" aria-live="polite"></p></div>
+        <div class="field span-2"><label class="field__label" for={`${uid}-nome`}>Responsável comercial <span class="req">*</span></label><input class="input" id={`${uid}-nome`} name="nome" required maxlength="120" autocomplete="name" /><p class="field__error" aria-live="polite"></p></div>
+      </>
+    ) : (
+      <div class="field span-2"><label class="field__label" for={`${uid}-nome`}>Nome completo <span class="req">*</span></label><input class="input" id={`${uid}-nome`} name="nome" required maxlength="120" autocomplete="name" /><p class="field__error" aria-live="polite"></p></div>
+    )}
+
+    <div class="field"><label class="field__label" for={`${uid}-tel`}>WhatsApp <span class="req">*</span></label><input class="input" id={`${uid}-tel`} name="telefone" type="tel" required inputmode="tel" autocomplete="tel-national" placeholder="(62) 90000-0000" data-mask="phone" maxlength="15" /><p class="field__error" aria-live="polite"></p></div>
+    <div class="field"><label class="field__label" for={`${uid}-email`}>E-mail <span class="req">*</span></label><input class="input" id={`${uid}-email`} name="email" type="email" required autocomplete="email" maxlength="160" inputmode="email" /><p class="field__error" aria-live="polite"></p></div>
+
+    {(tipo === 'lead' || tipo === 'cliente') && (
+      <div class="field span-2">
+        <label class="field__label" for={`${uid}-emp`}>Empreendimento{tipo === 'cliente' && <> <span class="req">*</span></>}</label>
+        <select class="select" id={`${uid}-emp`} name="empreendimento" required={tipo === 'cliente'}>
+          {tipo === 'lead' && <option value="">Ainda não sei / quero conhecer</option>}
+          {tipo === 'cliente' && <option value="">Selecione</option>}
+          {empreendimentos.map((e) => <option value={e.nome} selected={e.nome === empreendimento}>{e.nome}</option>)}
+        </select>
+        <p class="field__error" aria-live="polite"></p>
+      </div>
+    )}
+
+    {tipo === 'cliente' && (
+      <>
+        <div class="field"><label class="field__label" for={`${uid}-unidade`}>Unidade</label><input class="input" id={`${uid}-unidade`} name="unidade" maxlength="40" placeholder="Ex.: Casa 12" /><p class="field__error" aria-live="polite"></p></div>
+        <div class="field"><label class="field__label" for={`${uid}-assunto`}>Assunto <span class="req">*</span></label>
+          <select class="select" id={`${uid}-assunto`} name="assunto" required><option value="">Selecione</option>{assuntosCliente.map((a) => <option>{a}</option>)}</select><p class="field__error" aria-live="polite"></p></div>
+      </>
+    )}
+
+    {tipo === 'investidor' && (
+      <div class="field span-2"><label class="field__label" for={`${uid}-interesse`}>Interesse</label>
+        <select class="select" id={`${uid}-interesse`} name="interesse"><option value="">Quero conhecer as duas opções</option><option>Compra na fase de pré-lançamento</option><option>Parceria de aporte</option></select><p class="field__error" aria-live="polite"></p></div>
+    )}
+
+    {tipo === 'terreno' && (
+      <>
+        <div class="field"><label class="field__label" for={`${uid}-cidade`}>Cidade do terreno <span class="req">*</span></label>
+          <select class="select" id={`${uid}-cidade`} name="cidade" required><option value="">Selecione</option><option>Goiânia</option><option>Aparecida de Goiânia</option><option>Senador Canedo</option><option>Outra cidade</option></select><p class="field__error" aria-live="polite"></p></div>
+        <div class="field"><label class="field__label" for={`${uid}-area`}>Área aproximada (m²)</label><input class="input" id={`${uid}-area`} name="area" inputmode="numeric" maxlength="12" /><p class="field__error" aria-live="polite"></p></div>
+        <div class="field span-2"><label class="field__label" for={`${uid}-local`}>Localização do terreno <span class="req">*</span></label><input class="input" id={`${uid}-local`} name="localizacao" required maxlength="200" placeholder="Bairro, rua ou link do mapa" /><p class="field__error" aria-live="polite"></p></div>
+        <div class="field span-2"><label class="field__label" for={`${uid}-modalidade`}>Modalidade de interesse</label>
+          <select class="select" id={`${uid}-modalidade`} name="modalidade"><option value="">Estou aberto às duas</option><option>Compra direta</option><option>Permuta no local</option></select><p class="field__error" aria-live="polite"></p></div>
+      </>
+    )}
+
+    {tipo === 'fornecedor' && (
+      <>
+        <div class="field"><label class="field__label" for={`${uid}-cidadef`}>Cidade <span class="req">*</span></label><input class="input" id={`${uid}-cidadef`} name="cidade" required maxlength="80" autocomplete="address-level2" /><p class="field__error" aria-live="polite"></p></div>
+        <div class="field"><label class="field__label" for={`${uid}-uf`}>Estado <span class="req">*</span></label><select class="select" id={`${uid}-uf`} name="uf" required autocomplete="address-level1"><option value="">UF</option>{ufs.map((u) => <option selected={u === 'GO'}>{u}</option>)}</select><p class="field__error" aria-live="polite"></p></div>
+        <div class="field span-2"><label class="field__label" for={`${uid}-seg`}>Segmento de atuação <span class="req">*</span></label><select class="select" id={`${uid}-seg`} name="segmento" required><option value="">Selecione</option>{segmentos.map((s) => <option>{s}</option>)}</select><p class="field__error" aria-live="polite"></p></div>
+        <div class="field span-2"><label class="field__label" for={`${uid}-produtos`}>Produtos ou serviços oferecidos <span class="req">*</span></label><input class="input" id={`${uid}-produtos`} name="produtos" required maxlength="240" /><p class="field__error" aria-live="polite"></p></div>
+        <div class="field span-2"><label class="field__label" for={`${uid}-site`}>Site ou portfólio</label><input class="input" id={`${uid}-site`} name="site_portfolio" type="url" inputmode="url" maxlength="200" placeholder="https://" /><p class="field__error" aria-live="polite"></p></div>
+      </>
+    )}
+
+    <div class="field span-2">
+      <label class="field__label" for={`${uid}-msg`}>{tipo === 'fornecedor' ? 'Apresentação da empresa' : tipo === 'cliente' ? <>Mensagem <span class="req">*</span></> : 'Mensagem'} {tipo !== 'cliente' && <span class="field__hint">(opcional)</span>}</label>
+      <textarea class="textarea" id={`${uid}-msg`} name="mensagem" maxlength="2000" rows={compact ? 3 : 4} required={tipo === 'cliente'}></textarea>
+      <p class="field__error" aria-live="polite"></p>
+    </div>
+
+    <div class="field span-2 lead-form__legal">
+      <label class="check"><input type="checkbox" name="privacidade" value="1" required /> <span>Li a <a href={url('politica-de-privacidade/')} target="_blank" rel="noopener">Política de Privacidade</a> e concordo com o uso destes dados para que a BASA responda a esta solicitação. <span class="req">*</span></span></label>
+      {(tipo === 'lead' || tipo === 'investidor') && <label class="check"><input type="checkbox" name="marketing" value="1" /> <span>Quero receber novidades sobre lançamentos da BASA (opcional).</span></label>}
+      <p class="field__error" aria-live="polite" data-error-for="privacidade"></p>
+    </div>
+  </div>
+
+  <div class="lead-form__foot">
+    <button type="submit" class="btn btn--primary lead-form__submit" data-submit>
+      <span class="btn__label" data-submit-label>{label}</span>
+      <Icon name="arrow" class="btn__arrow" />
+      <span class="lead-form__spinner" aria-hidden="true"></span>
+    </button>
+    <p class="lead-form__or">ou <a href={waLink(waMsg)} target="_blank" rel="noopener" data-wa={`form-${tipo}`}><Icon name="whatsapp" size={16} /> fale pelo WhatsApp</a></p>
+  </div>
+
+  <div class="lead-form__status" role="status" aria-live="polite" tabindex="-1" data-status></div>
+</form>
+
+<style>
+  .lead-form { position: relative; }
+  .lead-form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem 1rem; }
+  .span-2 { grid-column: span 2; }
+  .lead-form__legal { gap: 0.8rem; margin-top: 0.25rem; }
+  .lead-form__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.75rem; }
+  .lead-form__or { font-size: 0.875rem; color: var(--ink-3); }
+  .lead-form__or a { display: inline-flex; align-items: center; gap: 0.35rem; text-decoration: underline; text-underline-offset: 3px; color: inherit; }
+  :global(.surface-dark) .lead-form__or, :global(.surface-deep) .lead-form__or { color: var(--on-dark-2); }
+  .lead-form__submit { position: relative; min-width: 15rem; }
+  .lead-form__spinner {
+    position: absolute; right: 1.1rem; top: 50%;
+    width: 16px; height: 16px; margin-top: -8px;
+    border: 1.5px solid rgb(255 255 255 / 0.35); border-top-color: #fff; border-radius: 50%;
+    opacity: 0; animation: spin 600ms linear infinite;
+  }
+  .lead-form[data-state='sending'] .lead-form__spinner { opacity: 1; }
+  .lead-form[data-state='sending'] .btn__arrow { opacity: 0; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .lead-form__status:empty { display: none; }
+  .lead-form__status { margin-top: 1.25rem; padding: 1rem 1.15rem; border-left: 3px solid currentColor; font-size: 0.9375rem; line-height: 1.55; outline: none; }
+  .lead-form__status[data-kind='success'] { color: var(--success); background: rgb(28 122 74 / 0.07); }
+  .lead-form__status[data-kind='error'] { color: var(--error); background: rgb(180 35 24 / 0.06); }
+  :global(.surface-dark) .lead-form__status[data-kind='success'], :global(.surface-deep) .lead-form__status[data-kind='success'] { color: var(--success-dark); background: rgb(127 214 166 / 0.08); }
+  :global(.surface-dark) .lead-form__status[data-kind='error'], :global(.surface-deep) .lead-form__status[data-kind='error'] { color: var(--error-dark); background: rgb(255 155 143 / 0.08); }
+  .lead-form__status a { text-decoration: underline; }
+  .lead-form[data-state='success'] .lead-form__grid, .lead-form[data-state='success'] .lead-form__foot { display: none; }
+  .lead-form[data-state='success'] .lead-form__status { margin-top: 0; }
+  @media (max-width: 559px) {
+    .lead-form__grid { grid-template-columns: 1fr; }
+    .span-2 { grid-column: auto; }
+    .lead-form__submit { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .lead-form__spinner { animation-duration: 1.6s; } }
+</style>

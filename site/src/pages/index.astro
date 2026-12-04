@@ -1,0 +1,379 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Chapter from '../components/Chapter.astro';
+import Icon from '../components/Icon.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { company, waLink, whatsappMessages } from '../data/site';
+import { empreendimentos } from '../data/empreendimentos';
+import { url } from '../lib/url';
+import hero from '../assets/media/rb-portaria.jpg';
+import casas from '../assets/media/rb-casas-fachada.jpg';
+import pergolado from '../assets/media/rb-pergolado.jpg';
+import piscina from '../assets/media/rb-piscina.jpg';
+import gourmet from '../assets/media/rb-espaco-gourmet-1.jpg';
+import sala from '../assets/media/rb-sala-estar-1.jpg';
+import terreno from '../assets/media/terreno-aereo.jpg';
+
+const rb = empreendimentos[0];
+const etapas = [
+  { n: '01', t: 'Viabilidade econômica', d: 'Estudo do terreno e do modelo de negócio antes de qualquer decisão.' },
+  { n: '02', t: 'Projeto', d: 'Concepção técnica e arquitetônica alinhada ao uso real dos espaços.' },
+  { n: '03', t: 'Obra', d: 'Execução com qualidade, de forma sustentável e dentro dos requisitos legais.' },
+  { n: '04', t: 'Entrega das chaves', d: 'A conclusão de um ciclo acompanhado do começo ao fim.' },
+];
+---
+<Base
+  title="BASA Inc | Engenharia e incorporação imobiliária em Goiás"
+  description="Há mais de 15 anos em Goiás e no Distrito Federal, a BASA Inc une engenharia e incorporação, da viabilidade econômica à entrega das chaves. Conheça nossos empreendimentos."
+>
+  <!-- HERO -->
+  <section class="hero surface-deep" aria-labelledby="hero-title">
+    <div class="hero__media" aria-hidden="false">
+      <Picture
+        src={hero}
+        alt={rb.capaAlt}
+        widths={[480, 720, 960, 1280, 1600]}
+        sizes="(max-width: 767px) 100vw, (max-width: 1023px) 100vw, 54vw"
+        formats={['avif', 'webp']}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        class="hero__img"
+      />
+      <span class="hero__scrim" aria-hidden="true"></span>
+    </div>
+    <div class="hero__grid wrap wrap--wide" aria-hidden="true">{Array.from({ length: 6 }).map(() => <span></span>)}</div>
+
+    <div class="hero__content wrap wrap--wide">
+      <p class="hero__eyebrow label">Engenharia e incorporação · Goiás e Distrito Federal</p>
+      <h1 class="display hero__title" id="hero-title">
+        <span class="hero__line"><span>A engenharia é a nossa origem.</span></span>
+        <span class="hero__line"><span>A incorporação, a nossa <strong>evolução</strong>.</span></span>
+      </h1>
+      <span class="baseline hero__bar" aria-hidden="true"></span>
+      <p class="lead hero__lead">
+        Há mais de uma década e meia, a BASA Inc desenvolve projetos em Goiás e no Distrito Federal com um modelo de negócio pautado na transparência e na solidez financeira, da viabilidade econômica à entrega das chaves.
+      </p>
+      <div class="hero__ctas">
+        <a class="btn btn--light" href={url('empreendimentos/')}><span>Conheça nossos empreendimentos</span><Icon name="arrow" class="btn__arrow" /></a>
+        <a class="btn btn--ghost-light" href={url('a-basa/')}><span>Conheça a BASA</span></a>
+      </div>
+    </div>
+
+    <div class="hero__foot wrap wrap--wide">
+      <p class="hero__caption"><span class="label">{rb.nome}</span> {rb.cidade}, {rb.uf} · perspectiva ilustrativa</p>
+      <a class="hero__scroll" href="#a-basa"><span class="label">Role</span><span class="hero__scroll-line" aria-hidden="true"></span></a>
+    </div>
+  </section>
+
+  <!-- 01 · A BASA -->
+  <section class="section intro" id="a-basa" aria-labelledby="intro-title">
+    <div class="wrap wrap--wide">
+      <div class="intro__head grid-12">
+        <div class="intro__title">
+          <Chapter num="01" label="A BASA" />
+          <h2 class="h2" id="intro-title" data-reveal>A confiança se constrói. <strong>Etapa por etapa.</strong></h2>
+        </div>
+        <div class="intro__text">
+          <p class="lead" data-reveal style="--reveal-delay:80ms">
+            Ao escolher um projeto BASA Inc, você conta com uma empresa que conhece cada etapa do processo, da viabilidade econômica à entrega das chaves. Seja para morar ou para investir, a nossa história é o lastro da sua decisão.
+          </p>
+          <a class="link" href={url('a-basa/')} data-reveal style="--reveal-delay:140ms">Conheça a nossa trajetória <Icon name="arrow" class="btn__arrow" /></a>
+        </div>
+      </div>
+
+      <ol class="ruler" role="list" aria-label="Etapas do processo BASA">
+        <span class="ruler__line baseline baseline--full" aria-hidden="true" data-reveal="line"></span>
+        {etapas.map((e, i) => (
+          <li class="ruler__step" data-reveal style={`--reveal-delay:${[0, 90, 160, 220][i]}ms`}>
+            <span class="ruler__tick" aria-hidden="true"></span>
+            <span class="ruler__n label tabular">{e.n}</span>
+            <h3 class="ruler__t">{e.t}</h3>
+            <p class="ruler__d">{e.d}</p>
+          </li>
+        ))}
+      </ol>
+
+      <div class="intro__media">
+        <figure class="intro__big media" data-reveal="mask">
+          <Picture src={casas} alt="Casas térreas de arquitetura contemporânea no Reserva das Brisas" widths={[640, 960, 1280, 1600]} sizes="(max-width: 767px) 100vw, 62vw" formats={['avif', 'webp']} loading="lazy" />
+        </figure>
+        <figure class="intro__small media" data-reveal="mask" style="--reveal-delay:160ms">
+          <Picture src={pergolado} alt="Pergolado de madeira em área verde do Reserva das Brisas" widths={[400, 640, 900]} sizes="(max-width: 767px) 60vw, 26vw" formats={['avif', 'webp']} loading="lazy" />
+        </figure>
+        <dl class="facts" data-reveal style="--reveal-delay:120ms">
+          <div><dt class="label muted">Atuação</dt><dd>{company.yearsLabel}</dd></div>
+          <div><dt class="label muted">Regiões</dt><dd>Goiás e Distrito Federal</dd></div>
+          <div><dt class="label muted">Ciclo</dt><dd>Da viabilidade à entrega das chaves</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · Empreendimentos -->
+  <section class="section showcase surface-dark" aria-labelledby="showcase-title">
+    <div class="wrap wrap--wide">
+      <div class="showcase__head">
+        <div>
+          <Chapter num="02" label="Empreendimentos" />
+          <h2 class="h2" id="showcase-title" data-reveal>Engenharia e visão imobiliária <strong>no mesmo projeto.</strong></h2>
+        </div>
+        <p class="body" data-reveal style="--reveal-delay:80ms">Os empreendimentos da BASA Inc unem a experiência da engenharia à visão estratégica da incorporação: projetos pensados com eficiência, segurança e atenção ao uso real dos espaços.</p>
+      </div>
+
+      <article class="feature">
+        <a class="feature__media media" href={url(`empreendimentos/${rb.slug}/`)} aria-label={`Conhecer o ${rb.nome}`} data-reveal="mask">
+          <div class="feature__parallax" data-parallax="0.08">
+            <Picture src={rb.capaVertical} alt={rb.capaAlt} widths={[480, 720, 960, 1280]} sizes="(max-width: 767px) 100vw, 46vw" formats={['avif', 'webp']} loading="lazy" />
+          </div>
+        </a>
+        <div class="feature__body">
+          <p class="feature__status label" data-reveal><span class="dot" aria-hidden="true"></span>{rb.status}</p>
+          <h3 class="feature__name" data-reveal style="--reveal-delay:60ms">{rb.nome}</h3>
+          <p class="feature__place" data-reveal style="--reveal-delay:100ms"><Icon name="pin" size={18} /> {rb.cidade}, {rb.uf}</p>
+          <p class="body" data-reveal style="--reveal-delay:140ms">{rb.descricao[1]}</p>
+          <ul class="feature__tags" role="list" data-reveal style="--reveal-delay:180ms">
+            {rb.representadoNasPerspectivas.map((t) => <li>{t}</li>)}
+          </ul>
+          <div class="feature__thumbs" data-reveal style="--reveal-delay:220ms">
+            {[piscina, gourmet, sala].map((src, i) => (
+              <div class="media"><Picture src={src} alt={['Piscina com deck de madeira', 'Espaço gourmet coberto', 'Sala de estar'][i]} widths={[240, 400]} sizes="(max-width: 767px) 30vw, 12vw" formats={['avif', 'webp']} loading="lazy" /></div>
+            ))}
+          </div>
+          <div class="feature__ctas" data-reveal style="--reveal-delay:260ms">
+            <a class="btn btn--light" href={url(`empreendimentos/${rb.slug}/`)}><span>Conheça o {rb.nome}</span><Icon name="arrow" class="btn__arrow" /></a>
+            <a class="link" href={url('empreendimentos/')}>Explore nossos empreendimentos <Icon name="arrow" class="btn__arrow" /></a>
+          </div>
+          <p class="caption">Imagens meramente ilustrativas. Itens sujeitos ao memorial descritivo do empreendimento.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 03 · Engenharia -->
+  <section class="section eng blueprint-soft" aria-labelledby="eng-title">
+    <div class="wrap wrap--wide">
+      <div class="eng__head grid-12">
+        <div class="eng__title">
+          <Chapter num="03" label="Engenharia como fundamento" />
+          <h2 class="h2" id="eng-title" data-reveal>Do estudo de viabilidade <strong>à entrega das chaves.</strong></h2>
+        </div>
+        <div class="eng__text">
+          <p class="lead" data-reveal style="--reveal-delay:80ms">A BASA nasceu na engenharia e leva esse rigor para a incorporação: obras executadas com qualidade e de forma sustentável, atendendo aos requisitos legais e de gestão, com melhoria contínua dos processos.</p>
+          <a class="link" href={url('engenharia/')} data-reveal style="--reveal-delay:140ms">Como trabalhamos <Icon name="arrow" class="btn__arrow" /></a>
+        </div>
+      </div>
+      <div class="certs" data-reveal>
+        <p class="label muted">Gestão da qualidade</p>
+        <ul role="list">
+          {company.certifications.map((c) => (
+            <li><span class="certs__name">{c.name}</span><span class="certs__detail">{c.detail}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · Oportunidades -->
+  <section class="opps" aria-label="Oportunidades">
+    <article class="opp surface-dark">
+      <div class="opp__inner">
+        <Chapter num="04" label="Investidores" />
+        <h2 class="h2" data-reveal>Entrada estratégica, <strong>antes do lançamento.</strong></h2>
+        <p class="body" data-reveal style="--reveal-delay:80ms">Unidades com condições de pré-lançamento e parceria de aporte, com participação nos resultados do empreendimento proporcional ao valor investido.</p>
+        <a class="btn btn--ghost-light" href={url('investidores/')} data-reveal style="--reveal-delay:140ms"><span>Área do investidor</span><Icon name="arrow" class="btn__arrow" /></a>
+      </div>
+    </article>
+    <article class="opp opp--land surface-deep">
+      <div class="opp__bg media" aria-hidden="true"><Picture src={terreno} alt="" widths={[640, 960, 1280]} sizes="(max-width: 1023px) 100vw, 50vw" formats={['avif', 'webp']} loading="lazy" /></div>
+      <div class="opp__inner">
+        <Chapter num="05" label="Venda seu terreno" />
+        <h2 class="h2" data-reveal>Seu terreno pode ser <strong>o próximo projeto.</strong></h2>
+        <p class="body" data-reveal style="--reveal-delay:80ms">Avaliamos áreas em {company.landRegions.slice(0, -1).join(', ')} e {company.landRegions.at(-1)}, com estudo de viabilidade e modelos de negócio transparentes: compra direta ou permuta no local.</p>
+        <a class="btn btn--light" href={url('venda-seu-terreno/')} data-reveal style="--reveal-delay:140ms"><span>Apresente seu terreno</span><Icon name="arrow" class="btn__arrow" /></a>
+      </div>
+    </article>
+  </section>
+
+  <!-- 06 · Conversão -->
+  <section class="section talk surface-deep" id="fale" aria-labelledby="talk-title">
+    <div class="wrap wrap--wide talk__grid">
+      <div class="talk__aside">
+        <Chapter num="06" label="Contato" />
+        <h2 class="h2" id="talk-title" data-reveal>Fale com a BASA.</h2>
+        <p class="lead" data-reveal style="--reveal-delay:80ms">Conte o que você procura. A nossa equipe responde pelos canais que você indicar.</p>
+        <ul class="talk__direct" role="list" data-reveal style="--reveal-delay:140ms">
+          <li><a href={waLink(whatsappMessages.default)} target="_blank" rel="noopener" data-wa="home-contato"><Icon name="whatsapp" /> <span><span class="label muted">WhatsApp</span>{company.phoneDisplay}</span></a></li>
+          <li><a href={company.phoneHref} data-contact="phone-home"><Icon name="phone" /> <span><span class="label muted">Telefone</span>{company.phoneDisplay}</span></a></li>
+          <li><a href={`mailto:${company.email}`} data-contact="email-home"><Icon name="mail" /> <span><span class="label muted">E-mail</span>{company.email}</span></a></li>
+        </ul>
+      </div>
+      <div class="talk__form" data-reveal style="--reveal-delay:100ms">
+        <LeadForm tipo="lead" id="form-home" dark />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ---------- HERO ---------- */
+  .hero { position: relative; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; overflow: hidden; isolation: isolate; }
+  .hero__media { position: absolute; inset: 0 0 0 auto; width: 54vw; z-index: -2; }
+  .hero__media :global(picture), .hero__media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 28% 58%; }
+  .hero__scrim { position: absolute; inset: 0; background:
+      linear-gradient(90deg, var(--navy-950) 0%, rgb(2 14 28 / 0.55) 22%, rgb(2 14 28 / 0) 55%),
+      linear-gradient(0deg, rgb(2 14 28 / 0.75) 0%, rgb(2 14 28 / 0) 38%); }
+  .hero__grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); pointer-events: none; z-index: -1; }
+  .hero__grid span { border-left: 1px solid rgb(238 242 246 / 0.06); }
+  .hero__grid span:last-child { border-right: 1px solid rgb(238 242 246 / 0.06); }
+  .hero__content { align-self: center; padding-top: calc(var(--header-h) + 3rem); padding-bottom: 2rem; }
+  .hero__eyebrow { color: var(--basa-blue-200); margin-bottom: 1.75rem; }
+  .hero__title { max-width: 16ch; }
+  .hero__line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+  .hero__line > span { display: inline-block; }
+  .hero__bar { margin-block: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); height: 4px; width: clamp(6rem, 4rem + 9vw, 14rem); }
+  .hero__lead { color: var(--on-dark-2); max-width: 34rem; }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; margin-top: 2.25rem; }
+  .hero__foot { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; padding-bottom: calc(1.75rem + env(safe-area-inset-bottom)); }
+  .hero__caption { font-size: 0.8125rem; color: var(--on-dark-3); display: flex; gap: 0.75rem; align-items: baseline; flex-wrap: wrap; }
+  .hero__caption .label { color: var(--on-dark-2); }
+  .hero__scroll { position: absolute; left: 50%; bottom: calc(1.25rem + env(safe-area-inset-bottom)); transform: translateX(-50%); display: grid; justify-items: center; gap: 0.6rem; color: var(--on-dark-2); min-width: 44px; }
+  .hero__scroll-line { width: 1px; height: 48px; background: linear-gradient(var(--on-dark-2), transparent); transform-origin: top; animation: scrollcue 2.2s var(--ease-in-out) infinite; }
+  @keyframes scrollcue { 0% { transform: scaleY(0); } 45% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+  /* Coreografia de abertura (vista uma vez por visita): imagem → título → barra → texto */
+  :global(.js) .hero__img :global(img) { animation: hero-img var(--dur-hero) var(--ease-out) both; }
+  :global(.js) .hero__line > span { animation: hero-line 900ms var(--ease-out) both; }
+  :global(.js) .hero__line:nth-child(1) > span { animation-delay: 180ms; }
+  :global(.js) .hero__line:nth-child(2) > span { animation-delay: 300ms; }
+  :global(.js) .hero__eyebrow { animation: hero-fade 600ms var(--ease-out) 120ms both; }
+  :global(.js) .hero__bar { animation: hero-bar 1000ms var(--ease-in-out) 440ms both; }
+  :global(.js) .hero__lead { animation: hero-rise 700ms var(--ease-out) 560ms both; }
+  :global(.js) .hero__ctas { animation: hero-rise 700ms var(--ease-out) 640ms both; }
+  :global(.js) .hero__foot { animation: hero-fade 800ms var(--ease-out) 800ms both; }
+  @keyframes hero-img { from { opacity: 0; transform: scale(1.06); } }
+  @keyframes hero-line { from { transform: translateY(105%); } }
+  @keyframes hero-fade { from { opacity: 0; } }
+  @keyframes hero-bar { from { transform: scaleX(0); } }
+  @keyframes hero-rise { from { opacity: 0; transform: translateY(10px); } }
+
+  @media (max-width: 1023px) {
+    .hero__media { width: 100%; }
+    .hero__scrim { background: linear-gradient(0deg, var(--navy-950) 8%, rgb(2 14 28 / 0.82) 45%, rgb(2 14 28 / 0.35) 100%); }
+  }
+  @media (max-width: 767px) {
+    .hero { min-height: auto; grid-template-rows: auto auto auto; }
+    .hero__media { position: relative; inset: auto; height: 54svh; min-height: 320px; order: 0; }
+    .hero__media :global(img) { object-position: 30% 62%; }
+    .hero__scrim { background: linear-gradient(0deg, var(--navy-950) 0%, rgb(2 14 28 / 0) 45%), linear-gradient(180deg, rgb(2 14 28 / 0.6) 0%, rgb(2 14 28 / 0) 30%); }
+    .hero__grid { display: none; }
+    .hero__content { padding-top: 0.5rem; margin-top: -4.5rem; position: relative; }
+    .hero__eyebrow { margin-bottom: 1rem; }
+    .hero__ctas .btn { flex: 1 1 100%; }
+    .hero__scroll { display: none; }
+  }
+
+  /* ---------- 01 INTRO ---------- */
+  .intro__head { row-gap: 2rem; }
+  .intro__title { grid-column: 1 / span 6; display: grid; gap: 1.75rem; align-content: start; }
+  .intro__text { grid-column: 8 / span 5; display: grid; gap: 1.5rem; align-content: end; justify-items: start; }
+  .ruler { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin: clamp(4rem, 3rem + 4vw, 7rem) 0 0; padding: 2.25rem 0 0; list-style: none; }
+  .ruler__line { position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+  .ruler__step { position: relative; display: grid; gap: 0.6rem; align-content: start; }
+  .ruler__tick { position: absolute; top: calc(-2.25rem - 6px); left: 0; width: 1px; height: 14px; background: var(--ink); }
+  .ruler__n { color: var(--basa-blue-600); }
+  .ruler__t { font-size: 1.125rem; font-weight: 500; letter-spacing: -0.01em; }
+  .ruler__d { font-size: 0.9375rem; color: var(--ink-2); max-width: 22rem; }
+  .intro__media { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 0.5rem + 1.6vw, 2.5rem); margin-top: clamp(4rem, 3rem + 4vw, 7rem); }
+  .intro__big { grid-column: 1 / span 8; aspect-ratio: 16 / 9.5; }
+  .intro__small { grid-column: 9 / span 3; grid-row: 1; align-self: end; aspect-ratio: 4 / 5; margin-bottom: -6rem; position: relative; z-index: 1; box-shadow: var(--shadow-1); }
+  .facts { grid-column: 9 / span 4; grid-row: 1; align-self: start; display: grid; gap: 1.25rem; padding-left: 1.5rem; border-left: 1px solid var(--line); }
+  .facts dd { margin-top: 0.25rem; font-size: 1.125rem; font-weight: 300; }
+  @media (max-width: 1023px) {
+    .intro__title, .intro__text { grid-column: 1 / -1; }
+    .ruler { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 3rem; }
+    .ruler__step:nth-child(n + 4) .ruler__tick { display: none; }
+    .intro__big { grid-column: 1 / -1; grid-row: 1; }
+    .intro__small { grid-column: 8 / -1; grid-row: 2; margin-top: -5rem; margin-bottom: 0; }
+    .facts { grid-column: 1 / span 6; grid-row: 2; margin-top: 2rem; }
+  }
+  @media (max-width: 559px) {
+    .ruler { grid-template-columns: 1fr; padding-top: 0; padding-left: 1.75rem; gap: 2rem; }
+    .ruler__line { top: 0; bottom: 0; left: 0; right: auto; width: 2px; height: auto; transform-origin: top !important; }
+    .ruler__tick { top: 0.55rem; left: -1.75rem; width: 14px; height: 1px; margin-left: -6px; }
+    .ruler__step:nth-child(n + 4) .ruler__tick { display: block; }
+    .intro__small { grid-column: 5 / -1; grid-row: 2; margin-top: -4rem; }
+    .facts { grid-column: 1 / -1; grid-row: 3; }
+  }
+
+  /* ---------- 02 SHOWCASE ---------- */
+  .showcase__head { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: end; margin-bottom: clamp(3rem, 2rem + 4vw, 6rem); }
+  .showcase__head > div { display: grid; gap: 1.75rem; }
+  .feature { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 0.5rem + 1.6vw, 2.5rem); align-items: center; }
+  .feature__media { grid-column: 1 / span 6; aspect-ratio: 4 / 5; display: block; }
+  .feature__parallax { position: absolute; inset: -6% 0; will-change: transform; }
+  .feature__parallax :global(picture), .feature__parallax :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .feature__body { grid-column: 8 / span 5; display: grid; gap: 1.25rem; justify-items: start; }
+  .feature__status { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--basa-blue-200); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #5aa2ea; box-shadow: 0 0 0 4px rgb(90 162 234 / 0.18); }
+  .feature__name { font-size: clamp(2.4rem, 1.6rem + 3.4vw, 5rem); font-weight: 200; line-height: 1; letter-spacing: var(--track-display); }
+  .feature__place { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--on-dark-2); }
+  .feature__tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .feature__tags li { padding: 0.35rem 0.75rem; border: 1px solid var(--line-dark-strong); font-size: 0.8125rem; color: var(--on-dark-2); }
+  .feature__thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; width: 100%; max-width: 30rem; }
+  .feature__thumbs .media { aspect-ratio: 1; }
+  .feature__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 0.5rem; }
+  @media (hover: hover) and (pointer: fine) {
+    .feature__media :global(img) { transition: transform 900ms var(--ease-out); }
+    .feature__media:hover :global(img) { transform: scale(1.03); }
+  }
+  @media (max-width: 1023px) {
+    .showcase__head { grid-template-columns: 1fr; }
+    .feature__media { grid-column: 1 / -1; aspect-ratio: 4 / 4.2; }
+    .feature__body { grid-column: 1 / -1; margin-top: 2.5rem; }
+  }
+
+  /* ---------- 03 ENGENHARIA ---------- */
+  .blueprint-soft { background-color: var(--paper); background-image: linear-gradient(to right, var(--line) 1px, transparent 1px); background-size: calc(100% / 6) 100%; }
+  .eng__title { grid-column: 1 / span 7; display: grid; gap: 1.75rem; }
+  .eng__text { grid-column: 8 / span 5; display: grid; gap: 1.5rem; justify-items: start; align-content: end; }
+  .certs { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem 3rem; align-items: center; margin-top: clamp(3rem, 2rem + 3vw, 5rem); padding-top: 2rem; border-top: 1px solid var(--line-strong); }
+  .certs ul { display: flex; flex-wrap: wrap; gap: 1rem 3rem; }
+  .certs li { display: grid; gap: 0.2rem; }
+  .certs__name { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); font-weight: 300; letter-spacing: -0.02em; color: var(--basa-blue-600); }
+  .certs__detail { font-size: 0.8125rem; color: var(--ink-3); max-width: 22rem; }
+  @media (max-width: 1023px) {
+    .eng__title, .eng__text { grid-column: 1 / -1; }
+    .eng__text { margin-top: 1.5rem; }
+    .certs { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- 04/05 OPORTUNIDADES ---------- */
+  .opps { display: grid; grid-template-columns: 1fr 1fr; }
+  .opp { position: relative; isolation: isolate; overflow: hidden; display: flex; }
+  .opp__inner { display: grid; gap: 1.5rem; justify-items: start; align-content: end; padding: clamp(4rem, 3rem + 5vw, 8rem) var(--gutter); max-width: 44rem; min-height: clamp(30rem, 24rem + 16vw, 42rem); }
+  .opp--land .opp__inner { margin-left: auto; }
+  .opp:first-child .opp__inner { margin-left: auto; }
+  .opp__bg { position: absolute; inset: 0; z-index: -1; background: var(--navy-950); }
+  .opp__bg :global(img) { width: 100%; height: 100%; object-fit: cover; opacity: 0.38; filter: saturate(0.75); }
+  .opp__bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, var(--navy-950) 10%, rgb(2 14 28 / 0.2) 100%); }
+  @media (max-width: 1023px) {
+    .opps { grid-template-columns: 1fr; }
+    .opp__inner { min-height: 0; margin: 0 !important; }
+  }
+
+  /* ---------- 06 CONVERSÃO ---------- */
+  .talk__grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 3rem clamp(2rem, 1rem + 5vw, 7rem); }
+  .talk__aside { display: grid; gap: 1.5rem; align-content: start; }
+  .talk__direct { display: grid; gap: 0; margin-top: 1rem; border-top: 1px solid var(--line-dark); }
+  .talk__direct a { display: flex; align-items: center; gap: 1rem; padding-block: 1.1rem; border-bottom: 1px solid var(--line-dark); color: var(--on-dark); transition: color 200ms ease; }
+  .talk__direct a > span { display: grid; gap: 0.15rem; }
+  @media (hover: hover) and (pointer: fine) { .talk__direct a:hover { color: var(--basa-blue-200); } }
+  @media (max-width: 1023px) { .talk__grid { grid-template-columns: 1fr; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .hero__img :global(img), :global(.js) .hero__line > span, :global(.js) .hero__bar, :global(.js) .hero__lead, :global(.js) .hero__ctas, :global(.js) .hero__eyebrow, :global(.js) .hero__foot { animation: hero-fade 400ms ease both; }
+    .hero__scroll-line { animation: none; }
+  }
+</style>

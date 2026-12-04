@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+import { waLink } from '../data/site';
+interface Props { message: string; context?: string }
+const { message, context = 'site' } = Astro.props;
+---
+<a class="wa-float" href={waLink(message)} target="_blank" rel="noopener" data-wa={`float-${context}`} aria-label="Falar com a BASA pelo WhatsApp (abre em nova aba)">
+  <Icon name="whatsapp" size={26} />
+  <span class="wa-float__tip" aria-hidden="true">Fale pelo WhatsApp</span>
+</a>
+<style>
+  .wa-float {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: calc(max(1rem, env(safe-area-inset-bottom)) + var(--consent-offset, 0px));
+    z-index: var(--z-float);
+    width: 58px; height: 58px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    background: #25d366;
+    color: #fff;
+    box-shadow: 0 10px 30px rgb(2 14 28 / 0.28), 0 0 0 1px rgb(255 255 255 / 0.12) inset;
+    transition: transform var(--dur-press) var(--ease-out), opacity 200ms ease, bottom 300ms var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wa-float:active { transform: scale(0.94); }
+  .wa-float[data-hidden='true'] { opacity: 0; pointer-events: none; transform: translateY(8px); }
+  .wa-float__tip {
+    position: absolute; right: calc(100% + 12px); top: 50%;
+    white-space: nowrap; padding: 0.45rem 0.75rem;
+    background: var(--navy-950); color: var(--on-dark); font-size: 0.8125rem;
+    opacity: 0; transform: translate(6px, -50%); transform-origin: right center;
+    transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+    pointer-events: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .wa-float:hover .wa-float__tip { opacity: 1; transform: translate(0, -50%); }
+  }
+  @media (prefers-reduced-motion: reduce) { .wa-float, .wa-float__tip { transition: opacity 150ms ease; } }
+</style>

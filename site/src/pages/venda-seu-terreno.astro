@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Chapter from '../components/Chapter.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { company, whatsappMessages } from '../data/site';
+import heroImg from '../assets/media/terreno-aereo.jpg';
+---
+<Base title="Venda seu terreno | Compra direta ou permuta · BASA Inc" description="A BASA Inc compra terrenos para novos empreendimentos em Goiânia, Aparecida de Goiânia e Senador Canedo, por compra direta ou permuta no local. Apresente sua área." breadcrumbs={[{ label: 'Venda seu terreno', href: 'venda-seu-terreno/' }]} ogImage={heroImg} waMessage={whatsappMessages.terreno} waContext="terreno">
+  <PageHero eyebrow="Venda seu terreno" title="Seu terreno pode ser <strong>o próximo projeto.</strong>" lead="Temos interesse na aquisição de áreas para novos empreendimentos." image={heroImg} imageAlt="Vista aérea de terreno com vegetação" crumbs={[{ label: 'Venda seu terreno' }]} />
+
+  <section class="section">
+    <div class="wrap wrap--wide grid-12 land">
+      <div class="land__text">
+        <Chapter num="01" label="Como funciona" />
+        <h2 class="h2" data-reveal>Estudo de viabilidade <strong>e negociação transparente.</strong></h2>
+        <p class="lead" data-reveal style="--reveal-delay:80ms">Ao apresentar seu terreno para a nossa equipe, você conta com um estudo de viabilidade rigoroso e modelos de negócio transparentes.</p>
+      </div>
+      <dl class="land__facts" data-reveal style="--reveal-delay:120ms">
+        <div><dt class="label muted">Regiões de interesse</dt><dd>{company.landRegions.join(' · ')}</dd></div>
+        <div><dt class="label muted">Modalidades</dt><dd>Compra direta ou permuta no local</dd></div>
+        <div><dt class="label muted">Primeiro passo</dt><dd>Envie a localização e a área aproximada. A equipe analisa e retorna pelos seus contatos.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section surface-deep" id="fale">
+    <div class="wrap wrap--wide formgrid">
+      <div class="formgrid__aside">
+        <Chapter num="02" label="Apresente sua área" />
+        <h2 class="h2" data-reveal>Conte sobre <strong>o seu terreno.</strong></h2>
+        <p class="lead" data-reveal style="--reveal-delay:80ms">Quanto mais precisa a localização, mais rápida é a primeira análise.</p>
+      </div>
+      <div data-reveal style="--reveal-delay:120ms"><LeadForm tipo="terreno" id="form-terreno" dark /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .land__text { grid-column: 1 / span 7; display: grid; gap: 1.5rem; }
+  .land__facts { grid-column: 9 / span 4; display: grid; gap: 1.5rem; align-content: end; border-left: 1px solid var(--line); padding-left: 1.75rem; }
+  .land__facts dd { margin-top: 0.3rem; font-size: 1.0625rem; }
+  .formgrid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 3rem clamp(2rem, 1rem + 5vw, 7rem); }
+  .formgrid__aside { display: grid; gap: 1.5rem; align-content: start; }
+  @media (max-width: 1023px) { .land__text, .land__facts { grid-column: 1 / -1; } .land__facts { margin-top: 2.5rem; } .formgrid { grid-template-columns: 1fr; } }
+</style>

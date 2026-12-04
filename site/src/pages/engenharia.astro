@@ -1,0 +1,101 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Chapter from '../components/Chapter.astro';
+import Cta from '../components/Cta.astro';
+import { company } from '../data/site';
+import heroImg from '../assets/media/rb-espaco-gourmet-2.jpg';
+import detail from '../assets/media/rb-sala-integrada.jpg';
+
+const etapas = [
+  { n: '01', t: 'Viabilidade econômica', d: 'Antes de qualquer decisão, o terreno e o modelo de negócio passam por um estudo de viabilidade rigoroso.' },
+  { n: '02', t: 'Projeto', d: 'A concepção técnica e arquitetônica é definida a partir do estudo, com atenção ao uso real dos espaços.' },
+  { n: '03', t: 'Execução da obra', d: 'Obras executadas com qualidade e de forma sustentável, atendendo aos requisitos legais e de gestão.' },
+  { n: '04', t: 'Melhoria contínua', d: 'Os processos são revistos e aprimorados a cada projeto, como prevê a política de qualidade da BASA.' },
+  { n: '05', t: 'Entrega das chaves', d: 'O ciclo se completa com a entrega das chaves: o ponto de chegada de todas as etapas anteriores.' },
+];
+---
+<Base
+  title="Engenharia | Da viabilidade à entrega das chaves · BASA Inc"
+  description="A engenharia é a origem da BASA Inc: viabilidade econômica, projeto, execução com qualidade e melhoria contínua, até a entrega das chaves. Conheça como trabalhamos."
+  breadcrumbs={[{ label: 'Engenharia', href: 'engenharia/' }]}
+  ogImage={heroImg}
+>
+  <PageHero
+    eyebrow="Engenharia"
+    title="A engenharia que <strong>sustenta cada projeto.</strong>"
+    lead="A BASA nasceu na engenharia. Esse conhecimento técnico orienta cada decisão, do estudo de viabilidade à entrega das chaves."
+    image={heroImg}
+    imageAlt="Varanda do espaço gourmet com estrutura em concreto e guarda-corpo"
+    crumbs={[{ label: 'Engenharia' }]}
+    position="50% 50%"
+  />
+
+  <section class="section process blueprint" aria-labelledby="process-title">
+    <div class="wrap wrap--wide">
+      <div class="process__head grid-12">
+        <div class="process__title">
+          <Chapter num="01" label="Como trabalhamos" />
+          <h2 class="h2" id="process-title" data-reveal>Um ciclo completo, <strong>acompanhado de perto.</strong></h2>
+        </div>
+        <p class="lead process__lead" data-reveal style="--reveal-delay:80ms">Ao escolher um projeto BASA, você conta com uma empresa que domina cada etapa do processo. É essa continuidade que sustenta a transparência e a solidez do nosso modelo.</p>
+      </div>
+      <ol class="steps" role="list">
+        {etapas.map((e, i) => (
+          <li class="step" data-reveal style={`--reveal-delay:${[0, 70, 130, 180, 220][i]}ms`}>
+            <span class="step__n tabular">{e.n}</span>
+            <div class="step__body">
+              <h3 class="h3">{e.t}</h3>
+              <p class="body">{e.d}</p>
+            </div>
+            <div class="dimension step__dim" aria-hidden="true"><span class="dimension__line"></span></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section quality surface-dark" aria-labelledby="eng-quality-title">
+    <div class="wrap wrap--wide quality__grid">
+      <figure class="quality__media media" data-reveal="mask">
+        <Picture src={detail} alt="Sala integrada à cozinha, com painel de madeira e iluminação embutida" widths={[480, 720, 960, 1280]} sizes="(max-width: 1023px) 100vw, 45vw" formats={['avif', 'webp']} loading="lazy" />
+      </figure>
+      <div class="quality__text">
+        <Chapter num="02" label="Qualidade" />
+        <h2 class="h2" id="eng-quality-title" data-reveal>Política de qualidade.</h2>
+        <p class="lead" data-reveal style="--reveal-delay:80ms">{company.qualityPolicy}</p>
+        <ul class="certs" role="list" data-reveal style="--reveal-delay:140ms">
+          {company.certifications.map((c) => <li><strong>{c.name}</strong><span>{c.detail}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Cta title="Veja a engenharia <strong>aplicada.</strong>" text="Conheça o Reserva das Brisas ou converse com a nossa equipe técnica e comercial." primary={{ href: 'empreendimentos/reserva-das-brisas/', label: 'Ver o Reserva das Brisas' }} />
+</Base>
+
+<style>
+  .blueprint { background-color: var(--paper); background-size: calc(100% / 6) 100%, 100% 9rem; }
+  .process__title { grid-column: 1 / span 7; display: grid; gap: 1.5rem; }
+  .process__lead { grid-column: 8 / span 5; align-self: end; }
+  .steps { margin-top: clamp(3rem, 2rem + 4vw, 6rem); border-top: 1px solid var(--line-strong); }
+  .step { display: grid; grid-template-columns: minmax(4rem, 1fr) minmax(0, 6fr) minmax(0, 3fr); gap: 1.5rem 2.5rem; align-items: center; padding-block: clamp(1.75rem, 1.25rem + 1.5vw, 2.75rem); border-bottom: 1px solid var(--line-strong); background: color-mix(in srgb, var(--paper) 88%, transparent); }
+  .step__n { font-size: clamp(2rem, 1.4rem + 2vw, 3.5rem); font-weight: 200; color: var(--basa-blue-600); line-height: 1; }
+  .step__body { display: grid; gap: 0.5rem; }
+  .step__dim { color: var(--basa-steel); }
+  .quality__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem clamp(2rem, 1rem + 5vw, 7rem); align-items: center; }
+  .quality__media { aspect-ratio: 4 / 5; }
+  .quality__text { display: grid; gap: 1.5rem; justify-items: start; }
+  .certs { display: grid; gap: 1rem; margin-top: 1rem; width: 100%; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+  .certs li { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; align-items: baseline; }
+  .certs strong { font-weight: 400; font-size: 1.25rem; color: var(--basa-blue-200); }
+  .certs span { color: var(--on-dark-2); font-size: 0.9375rem; }
+  @media (max-width: 1023px) {
+    .process__title, .process__lead { grid-column: 1 / -1; }
+    .process__lead { margin-top: 1.5rem; }
+    .step { grid-template-columns: 3.5rem 1fr; }
+    .step__dim { display: none; }
+    .quality__grid { grid-template-columns: 1fr; }
+  }
+</style>

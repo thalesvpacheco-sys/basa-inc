@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+interface Props { title: string; seoTitle: string; description: string; slug: string; updated: string }
+const { title, seoTitle, description, slug, updated } = Astro.props;
+---
+<Base title={seoTitle} description={description} breadcrumbs={[{ label: title, href: slug }]}>
+  <PageHero eyebrow="Privacidade" title={title} crumbs={[{ label: title }]} compact />
+  <section class="section">
+    <div class="wrap legal">
+      <p class="legal__updated label muted">Atualizada em {updated}</p>
+      <div class="legal__body"><slot /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .legal { max-width: calc(48rem + var(--gutter) * 2); }
+  .legal__updated { margin-bottom: 2.5rem; }
+  .legal__body :global(h2) { font-size: 1.35rem; font-weight: 400; margin: 2.75rem 0 1rem; letter-spacing: -0.01em; }
+  .legal__body :global(p), .legal__body :global(li) { color: var(--ink-2); }
+  .legal__body :global(p + p) { margin-top: 1rem; }
+  .legal__body :global(ul) { padding-left: 1.25rem; display: grid; gap: 0.5rem; margin-top: 0.75rem; }
+  .legal__body :global(a) { color: var(--basa-blue-600); text-decoration: underline; text-underline-offset: 3px; }
+  .legal__body :global(table) { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.9375rem; }
+  .legal__body :global(th), .legal__body :global(td) { text-align: left; padding: 0.75rem 0.5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .legal__body :global(th) { font-weight: 500; }
+</style>

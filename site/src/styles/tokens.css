@@ -1,0 +1,110 @@
+/* ==========================================================================
+   BASA Inc — design tokens
+   Derivados da marca oficial (ver docs/brand-audit.md). Não criar cores novas
+   sem atualizar o brand audit.
+   ========================================================================== */
+:root {
+  /* --- Cor: marca --- */
+  --basa-blue-700: #013b70; /* extremidade escura da barra do logo */
+  --basa-blue-600: #044c93; /* cor principal do site atual / meio da barra */
+  --basa-blue-500: #005fb8; /* ponto de luz da barra */
+  --basa-blue-200: #a9c4e0; /* tint de apoio para texto sobre fundo escuro */
+  --basa-steel: #868686;    /* cinza do "BASA" */
+  --basa-bar: linear-gradient(90deg, #013b70 0%, #014c92 28%, #005fb8 52%, #01407f 78%, #00376b 100%);
+
+  /* --- Cor: superfícies --- */
+  --navy-950: #020e1c;
+  --navy-900: #03172c;
+  --navy-800: #062544;
+  --paper: #f4f5f3;
+  --paper-2: #eaece9;
+  --white: #ffffff;
+
+  /* --- Cor: texto --- */
+  --ink: #0d1521;
+  --ink-2: #414b58;
+  --ink-3: #5a6370;
+  --on-dark: #eef2f6;
+  --on-dark-2: rgb(238 242 246 / 0.7);
+  --on-dark-3: rgb(238 242 246 / 0.66);
+
+  /* --- Cor: linhas --- */
+  --line: rgb(13 21 33 / 0.12);
+  --line-strong: rgb(13 21 33 / 0.22);
+  --line-dark: rgb(238 242 246 / 0.14);
+  --line-dark-strong: rgb(238 242 246 / 0.28);
+
+  /* --- Cor: interação e estados --- */
+  --focus: #5aa2ea;
+  --error: #b42318;
+  --error-dark: #ff9b8f;
+  --success: #1c7a4a;
+  --success-dark: #7fd6a6;
+
+  /* --- Tipografia --- */
+  --font-sans: 'Poppins', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --fs-display: clamp(2.5rem, 1.3rem + 4vw, 6.25rem);
+  --fs-h1: clamp(2.35rem, 1.55rem + 3.6vw, 5.25rem);
+  --fs-h2: clamp(1.95rem, 1.4rem + 2.4vw, 3.9rem);
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.75rem);
+  --fs-lead: clamp(1.08rem, 1rem + 0.35vw, 1.35rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.9375rem;
+  --fs-label: 0.75rem;
+  --lh-tight: 0.98;
+  --lh-heading: 1.08;
+  --lh-body: 1.68;
+  --track-display: -0.035em;
+  --track-heading: -0.022em;
+  --track-label: 0.18em;
+
+  /* --- Espaçamento (escala 4px, fluida nos blocos grandes) --- */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --section: clamp(4.5rem, 3rem + 7vw, 10rem);
+  --gutter: clamp(1.25rem, 0.6rem + 3.2vw, 4rem);
+
+  /* --- Larguras --- */
+  --max: 1440px;
+  --max-wide: 1680px;
+  --max-text: 38rem;
+
+  /* --- Forma --- */
+  --radius-0: 0;
+  --radius-1: 2px;
+  --radius-pill: 999px;
+  --shadow-1: 0 1px 2px rgb(3 23 44 / 0.06), 0 8px 24px rgb(3 23 44 / 0.06);
+  --shadow-2: 0 24px 64px rgb(2 14 28 / 0.28);
+
+  /* --- Movimento (skills do Emil: ease-out para entradas, nada de ease-in) --- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 140ms;
+  --dur-ui: 200ms;
+  --dur-reveal: 640ms;
+  --dur-hero: 1100ms;
+
+  /* --- Camadas --- */
+  --z-header: 50;
+  --z-float: 60;
+  --z-menu: 70;
+  --z-consent: 80;
+  --z-dialog: 90;
+
+  /* --- Header --- */
+  --header-h: 76px;
+}
+
+@media (max-width: 767px) {
+  :root { --header-h: 64px; }
+}
+
+/* Breakpoints de referência (usados nas media queries):
+   360 · 390 · 430 (mobile) · 768 (tablet) · 1024 · 1280 · 1440 · 1920 · 2560 */

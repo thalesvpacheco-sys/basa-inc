@@ -1,0 +1,168 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav, company, waLink, whatsappMessages } from '../data/site';
+import { url } from '../lib/url';
+const path = Astro.url.pathname;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const isActive = (href: string) => path.replace(base, '').replace(/^\//, '').startsWith(href) && href !== '';
+---
+<header class="site-header" data-header data-state="top">
+  <div class="site-header__bar wrap wrap--wide">
+    <a href={url('')} class="site-header__logo" aria-label="BASA Inc — página inicial">
+      <Logo variant="negativo" width={132} eager />
+    </a>
+
+    <nav class="site-nav" aria-label="Principal">
+      <ul role="list">
+        {nav.map((item) => (
+          <li>
+            <a href={url(item.href)} class="site-nav__link" aria-current={isActive(item.href) ? 'page' : undefined}>
+              {item.label}
+              <span class="site-nav__bar" aria-hidden="true"></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a href={url('contato/#fale')} class="btn btn--light site-header__cta">Fale com a BASA</a>
+
+    <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="menu-mobile" data-menu-toggle>
+      <span class="sr-only" data-menu-label>Abrir menu</span>
+      <span class="burger" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+
+  <div class="menu-mobile surface-deep" id="menu-mobile" data-menu hidden>
+    <nav class="wrap" aria-label="Principal (celular)">
+      <ul role="list" class="menu-mobile__list">
+        <li><a href={url('')} aria-current={path === import.meta.env.BASE_URL ? 'page' : undefined}>Início</a></li>
+        {nav.map((item) => (
+          <li><a href={url(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+        <li><a href={url('venda-seu-terreno/')}>Venda seu terreno</a></li>
+        <li><a href={url('fornecedores/')}>Fornecedores</a></li>
+      </ul>
+      <div class="menu-mobile__foot">
+        <a class="btn btn--light" href={url('contato/#fale')}>Fale com a BASA</a>
+        <a class="menu-mobile__wa" href={waLink(whatsappMessages.default)} target="_blank" rel="noopener" data-wa="menu">
+          <Icon name="whatsapp" size={18} /> {company.phoneDisplay}
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: var(--z-header);
+    color: var(--on-dark);
+    transition: transform 320ms var(--ease-drawer), background-color 240ms ease, box-shadow 240ms ease;
+    padding-top: env(safe-area-inset-top);
+  }
+  .site-header::before {
+    /* véu de leitura sobre o hero: some quando o header fica sólido */
+    content: '';
+    position: absolute; inset: 0 0 -40px 0;
+    background: linear-gradient(to bottom, rgb(2 14 28 / 0.55), transparent);
+    pointer-events: none;
+    transition: opacity 240ms ease;
+  }
+  .site-header[data-state='solid'] { background: var(--navy-950); box-shadow: 0 1px 0 var(--line-dark); }
+  .site-header[data-state='solid']::before { opacity: 0; }
+  .site-header[data-hidden='true'] { transform: translateY(-100%); }
+  .site-header__bar {
+    position: relative;
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    gap: var(--s-6);
+  }
+  .site-header__logo { flex: none; display: block; padding-block: 0.5rem; }
+  .site-header__logo :global(img) { width: 132px; height: auto; }
+  .site-nav { margin-left: auto; }
+  .site-nav ul { display: flex; gap: clamp(1.1rem, 0.2rem + 1.6vw, 2.4rem); }
+  .site-nav__link {
+    position: relative;
+    display: block;
+    padding-block: 0.6rem;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--on-dark-2);
+    transition: color 200ms ease;
+  }
+  .site-nav__link[aria-current='page'] { color: var(--on-dark); }
+  .site-nav__bar {
+    position: absolute; left: 0; right: 0; bottom: 0.15rem;
+    height: 2px; background: var(--basa-bar);
+    transform: scaleX(0); transform-origin: left center;
+    transition: transform 280ms var(--ease-out);
+  }
+  .site-nav__link[aria-current='page'] .site-nav__bar { transform: scaleX(1); }
+  @media (hover: hover) and (pointer: fine) {
+    .site-nav__link:hover { color: var(--on-dark); }
+    .site-nav__link:hover .site-nav__bar { transform: scaleX(1); }
+  }
+  .site-header__cta { min-height: 2.75rem; padding: 0.6rem 1.15rem; font-size: 0.875rem; }
+  .site-header__cta::before { display: none; }
+
+  .site-header__toggle {
+    display: none;
+    margin-left: auto;
+    width: 48px; height: 48px;
+    border: 1px solid var(--line-dark-strong);
+    background: transparent;
+    color: var(--on-dark);
+    cursor: pointer;
+    place-items: center;
+    transition: transform var(--dur-press) var(--ease-out);
+  }
+  .site-header__toggle:active { transform: scale(0.95); }
+  .burger { position: relative; width: 20px; height: 10px; display: block; }
+  .burger span { position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor; transition: transform 240ms var(--ease-out), top 240ms var(--ease-out); }
+  .burger span:first-child { top: 0; }
+  .burger span:last-child { top: 8.5px; }
+  [aria-expanded='true'] .burger span:first-child { top: 4.25px; transform: rotate(45deg); }
+  [aria-expanded='true'] .burger span:last-child { top: 4.25px; transform: rotate(-45deg); }
+
+  .menu-mobile {
+    position: fixed;
+    inset: calc(var(--header-h) + env(safe-area-inset-top)) 0 0 0;
+    z-index: var(--z-menu);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-block: var(--s-6) calc(var(--s-7) + env(safe-area-inset-bottom));
+    opacity: 0;
+    transform: translateY(-12px);
+    transition: opacity 240ms var(--ease-out), transform 300ms var(--ease-out);
+  }
+  .menu-mobile[data-open] { opacity: 1; transform: none; }
+  .menu-mobile__list { border-top: 1px solid var(--line-dark); }
+  .menu-mobile__list a {
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 3.6rem;
+    border-bottom: 1px solid var(--line-dark);
+    font-size: clamp(1.35rem, 1rem + 2vw, 1.9rem);
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    color: var(--on-dark);
+  }
+  .menu-mobile__list a[aria-current='page'] { color: var(--basa-blue-200); }
+  .menu-mobile__foot { display: grid; gap: var(--s-4); margin-top: var(--s-6); }
+  .menu-mobile__wa { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--on-dark-2); min-height: 44px; }
+
+  @media (max-width: 1099px) {
+    .site-nav, .site-header__cta { display: none; }
+    .site-header__toggle { display: grid; }
+  }
+  @media (max-width: 767px) {
+    .site-header__logo :global(img) { width: 112px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-header, .menu-mobile, .burger span, .site-nav__bar { transition: opacity 200ms ease; }
+    .menu-mobile { transform: none; }
+  }
+</style>
