@@ -1,0 +1,5 @@
+# Só o endpoint público pode ser acessado diretamente
+<FilesMatch "^(config|lib|wings)\.php$">
+  Require all denied
+</FilesMatch>
+Options -Indexes
