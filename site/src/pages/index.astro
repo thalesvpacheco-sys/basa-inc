@@ -164,14 +164,16 @@ const etapas = [
           <a class="link" href={url('engenharia/')} data-reveal style="--reveal-delay:140ms">Como trabalhamos <Icon name="arrow" class="btn__arrow" /></a>
         </div>
       </div>
-      <div class="certs" data-reveal>
-        <p class="label muted">Gestão da qualidade</p>
-        <ul role="list">
-          {company.certifications.map((c) => (
-            <li><span class="certs__name">{c.name}</span><span class="certs__detail">{c.detail}</span></li>
-          ))}
-        </ul>
-      </div>
+      {company.certifications.length > 0 && (
+        <div class="certs" data-reveal>
+          <p class="label muted">Gestão da qualidade</p>
+          <ul role="list">
+            {company.certifications.map((c) => (
+              <li><span class="certs__name">{c.name}</span><span class="certs__detail">{c.detail}</span></li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   </section>
 

@@ -2,13 +2,15 @@
 
 Itens que dependem da BASA (ou de terceiros) e que **não foram inventados**. Enquanto não chegam, o site simplesmente não exibe a informação, ou usa a redação neutra indicada. O dado entra em `site/src/data/site.ts` ou `site/src/data/empreendimentos.ts` (campos hoje com `null`).
 
+Atualizado em 09/12/2026 com as respostas da BASA (Arlindo).
+
 Legenda: **Bloqueia** = precisa estar resolvido antes de publicar em produção. **Melhora** = o site funciona sem, mas fica mais completo.
 
 ## 1. Dados institucionais
 
 | # | Item | Situação atual no site | Prioridade | Onde entra |
 |---|---|---|---|---|
-| 1.1 | Razão social e CNPJ | Não exibidos (rodapé, políticas e schema Organization ficam sem eles) | **Bloqueia** (as políticas LGPD precisam identificar o controlador) | `company.legalName`, `company.cnpj` |
+| 1.1 | Razão social e CNPJ | ✅ **Resolvido em 08/12/2026**: Basa Engenharia Ltda, CNPJ 14.467.871/0001-24. Exibidos no rodapé, na Política de Privacidade e no schema Organization | — | `company.legalName`, `company.cnpj` |
 | 1.2 | Endereço completo do escritório (rua, número, sala, bairro, cidade, CEP) | Só "Edifício New Business", como no site original. O mapa usa a mesma busca do mapa original | Melhora (e melhora SEO local) | `company.office.street`, `company.office.city` |
 | 1.3 | Horário de atendimento | Não exibido | Melhora | `company.hours` |
 | 1.4 | URL da página do Facebook | O site original mostra "Basa Inc." sem link; o novo também não linka | Melhora | `company.social.facebook.url` |
@@ -19,10 +21,10 @@ Legenda: **Bloqueia** = precisa estar resolvido antes de publicar em produção.
 
 | # | Item | Situação | Prioridade |
 |---|---|---|---|
-| 2.1 | ISO 9001 e PBQP-H: certificado vigente, escopo, organismo certificador e nível do PBQP-H | Exibidos com o mesmo peso do site original (selos), sem nível ou validade. Se algum não estiver vigente, remover de `company.certifications` | **Bloqueia** (afirmação pública de certificação) |
+| 2.1 | ISO 9001 e PBQP-H | ✅ **Resolvido em 08/12/2026**: a BASA informou que os dois estão **vencidos**. Removidos do site (`company.certifications` vazio; os blocos de selos somem da home, A BASA e Engenharia). Se renovarem, basta incluir de novo | — |
 | 2.2 | Logo oficial em vetor (SVG/AI/PDF) e versão negativa oficial | Usado o PNG do site; a versão negativa foi derivada por recoloração (ver `brand-audit.md`) | Melhora (nitidez e fidelidade) |
 | 2.3 | Manual de marca, se existir | Não recebido; o design system foi derivado do logo e do site atual | Melhora |
-| 2.4 | Fotos reais (equipe, obras, escritório) | Não existem no site atual; o site usa só as perspectivas do Reserva das Brisas | Melhora |
+| 2.4 | Fotos reais (equipe, obras, escritório) | ✅ **Decidido em 09/12/2026**: não haverá fotos novas. O site usa só as imagens que já existem no site oficial (perspectivas do Reserva das Brisas) | — |
 
 ## 3. Reserva das Brisas
 
@@ -42,12 +44,12 @@ Hoje a página informa apenas o que o site original informa: **pré-lançamento,
 
 | # | Item | Situação | Prioridade |
 |---|---|---|---|
-| 4.1 | Confirmar se (62) 99902-1567 é o número conectado ao atendimento/WINGS | É o número do botão do site atual; o novo usa o mesmo, com mensagem diferente por página | **Bloqueia** |
+| 4.1 | Número do WhatsApp | ✅ **Confirmado em 08/12/2026**: (62) 99902-1567 é o número do atendimento, conectado à WINGS | — |
 | 4.2 | Documentação oficial da API da WINGS (endpoint, autenticação, formato do payload, campos obrigatórios, resposta de sucesso, limites) | Adaptador pronto e **desligado** (`WINGS_ENABLED=false`). Mapeamento provisório em `site/public/api/wings.php` | **Bloqueia** a integração (não o site) |
 | 4.3 | Credenciais (token) para homologação e para produção | Não recebidas; ficam só em `basa-config.php` fora do webroot | **Bloqueia** a integração |
 | 4.4 | Ambiente de homologação da WINGS | Necessário para testar sem gerar lead real | **Bloqueia** o teste de integração |
 | 4.5 | Regra de distribuição: quais tipos vão para a WINGS (hoje: lead, investidor, terreno) e quem recebe clientes e fornecedores | Clientes e fornecedores ficam fora da WINGS por padrão | Melhora |
-| 4.6 | Destinatários de e-mail de notificação por tipo de formulário | E-mail desligado até haver destinatários (`BASA_MAIL_*`) | Melhora |
+| 4.6 | Destinatários de e-mail de notificação | ✅ **Informado em 08/12/2026**: todos os formulários vão para **basa@basainc.com.br** (já no `site/basa-config.example.php`). Na produção, criar a caixa remetente `site@basainc.com.br` no cPanel da HostGator e ligar `BASA_MAIL_ENABLED`. Na homologação o e-mail segue desligado | — |
 
 ## 5. Mídia e medição
 
@@ -61,10 +63,10 @@ Hoje a página informa apenas o que o site original informa: **pré-lançamento,
 
 | # | Item | Prioridade |
 |---|---|---|
-| 6.1 | Validação jurídica da Política de Privacidade e da Política de Cookies (redigidas para os tratamentos reais do site; precisam de controlador, encarregado/DPO e canal oficial) | **Bloqueia** |
-| 6.2 | Nome e contato do encarregado (DPO) | **Bloqueia** (art. 41 da LGPD) |
+| 6.1 | Validação da Política de Privacidade e da Política de Cookies | ✅ Aprovadas pela BASA (Arlindo) em 08/12/2026 |
+| 6.2 | Encarregado (DPO) | ✅ **Informado em 08/12/2026**: Arlindo Joaquim Bueno Neto, arlindojbn@gmail.com. Publicado na seção 7 da Política de Privacidade (o CPF recebido **não** é publicado). Sugestão: trocar por um e-mail do domínio (ex.: privacidade@basainc.com.br) quando existir |
 | 6.3 | Prazo de retenção dos dados dos formulários (sugestão no backend: arquivos mensais; definir quando apagar) | Melhora |
-| 6.4 | Texto de aviso para a página de investidores (o atual é genérico: condições individuais, riscos, sem promessa de rentabilidade) | **Bloqueia** se houver captação ativa |
+| 6.4 | Aviso legal da página de investidores | ✅ **Captação ativa confirmada em 08/12/2026**; a BASA pediu algo discreto. Publicado bloco "Aviso legal" em letra pequena (informativo, não é oferta pública de valores mobiliários nem registrado na CVM, oferta individual e reservada, riscos, sem garantia de rentabilidade, Lei 4.591/1964 e registro da incorporação). Recomendável o jurídico da BASA ler esse texto |
 
 ## 7. Conteúdo e operação
 

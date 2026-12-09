@@ -40,6 +40,7 @@ const orgLd = {
   '@id': homeUrl + '#organization',
   name: company.name,
   ...(company.legalName ? { legalName: company.legalName } : {}),
+  ...(company.cnpj ? { taxID: company.cnpj } : {}),
   url: homeUrl,
   logo: new URL(url('brand/basa-inc.png'), site).toString(),
   email: company.email,

@@ -3,8 +3,8 @@ import LegalPage from '../components/LegalPage.astro';
 import { company } from '../data/site';
 import { url } from '../lib/url';
 ---
-<LegalPage title="Política de Privacidade" seoTitle="Política de Privacidade | BASA Inc" description="Como a BASA Inc coleta, usa, armazena e protege os dados pessoais enviados pelo site, de acordo com a Lei Geral de Proteção de Dados (LGPD)." slug="politica-de-privacidade/" updated="01/12/2026">
-  <p>Esta política explica como a {company.legalName ?? company.name}{company.cnpj ? `, inscrita no CNPJ ${company.cnpj},` : ''} trata os dados pessoais de quem visita este site e entra em contato conosco, de acordo com a Lei nº 13.709/2018 (LGPD).</p>
+<LegalPage title="Política de Privacidade" seoTitle="Política de Privacidade | BASA Inc" description="Como a BASA Inc coleta, usa, armazena e protege os dados pessoais enviados pelo site, de acordo com a Lei Geral de Proteção de Dados (LGPD)." slug="politica-de-privacidade/" updated="09/12/2026">
+  <p>Esta política explica como a {company.legalName ? `${company.legalName} (${company.name})` : company.name}{company.cnpj ? `, inscrita no CNPJ ${company.cnpj}, controladora dos dados,` : ''} trata os dados pessoais de quem visita este site e entra em contato conosco, de acordo com a Lei nº 13.709/2018 (LGPD).</p>
 
   <h2>1. Quais dados coletamos</h2>
   <ul>
@@ -36,8 +36,9 @@ import { url } from '../lib/url';
   <h2>6. Seus direitos</h2>
   <p>Você pode pedir a confirmação do tratamento, o acesso, a correção, a anonimização, a portabilidade ou a eliminação dos seus dados, informações sobre compartilhamento e a revogação do consentimento, nos termos do art. 18 da LGPD.</p>
 
-  <h2>7. Como falar conosco</h2>
-  <p>Para exercer seus direitos ou tirar dúvidas sobre esta política, escreva para <a href={`mailto:${company.email}?subject=Privacidade`}>{company.email}</a> ou fale pelo telefone {company.phoneDisplay}.</p>
+  <h2>7. Encarregado e como falar conosco</h2>
+  <p>O encarregado pelo tratamento de dados pessoais (art. 41 da LGPD) é <strong>{company.dpo.name}</strong>, que pode ser contatado pelo e-mail <a href={`mailto:${company.dpo.email}?subject=Privacidade%20e%20dados%20pessoais`}>{company.dpo.email}</a>.</p>
+  <p>Para exercer seus direitos ou tirar dúvidas sobre esta política, escreva para o encarregado ou fale com a BASA pelo e-mail <a href={`mailto:${company.email}?subject=Privacidade`}>{company.email}</a> ou pelo telefone {company.phoneDisplay}.</p>
 
   <h2>8. Alterações</h2>
   <p>Esta política pode ser atualizada. A data da versão vigente está no topo desta página.</p>

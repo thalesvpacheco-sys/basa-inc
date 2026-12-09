@@ -24,7 +24,11 @@ const programas = [
           <div class="prog__body">{pr.p.map((t, i) => <p class="body" data-reveal style={`--reveal-delay:${60 + i * 60}ms`}>{t}</p>)}</div>
         </article>
       ))}
-      <p class="progs__note">As condições de cada oportunidade são apresentadas individualmente pela equipe da BASA. Investimentos imobiliários envolvem riscos; rentabilidade passada ou estimada não é garantia de resultado futuro.</p>
+      <aside class="progs__note" aria-labelledby="aviso-legal">
+        <p class="label" id="aviso-legal">Aviso legal</p>
+        <p>O conteúdo desta página é informativo. Não constitui oferta pública de valores mobiliários nem recomendação ou promessa de investimento, e não foi objeto de registro ou análise pela Comissão de Valores Mobiliários (CVM). As oportunidades são apresentadas de forma individual e reservada pela equipe da BASA, com as condições, os riscos e os documentos de cada empreendimento.</p>
+        <p>Investimentos imobiliários envolvem riscos, entre eles atrasos de obra, variação de custos e de condições de mercado e a possibilidade de perda de parte ou de todo o valor aportado. Não há garantia de rentabilidade; rentabilidade passada ou estimada não é garantia de resultado futuro. A comercialização de unidades segue a Lei nº 4.591/1964 e depende do registro da incorporação. Antes de decidir, leia os documentos da oportunidade e, se precisar, consulte um assessor de sua confiança.</p>
+      </aside>
     </div>
   </section>
 
@@ -45,7 +49,9 @@ const programas = [
   .prog__head { grid-column: 1 / span 5; display: grid; gap: 1.25rem; align-content: start; }
   .prog__body { grid-column: 7 / span 6; display: grid; gap: 1rem; }
   .prog__body .body { max-width: none; font-size: 1.0625rem; }
-  .progs__note { margin-top: 2rem; font-size: 0.8125rem; color: var(--ink-3); max-width: 52rem; }
+  .progs__note { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); display: grid; gap: 0.6rem; max-width: 52rem; }
+  .progs__note p { font-size: 0.8125rem; line-height: 1.6; color: var(--ink-3); }
+  .progs__note .label { font-size: 0.6875rem; color: var(--ink-2); }
   .formgrid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 3rem clamp(2rem, 1rem + 5vw, 7rem); }
   .formgrid__aside { display: grid; gap: 1.5rem; align-content: start; }
   @media (max-width: 1023px) { .prog__head, .prog__body { grid-column: 1 / -1; } .prog__body { margin-top: 1.5rem; } .formgrid { grid-template-columns: 1fr; } }

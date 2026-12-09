@@ -65,9 +65,11 @@ const etapas = [
         <Chapter num="02" label="Qualidade" />
         <h2 class="h2" id="eng-quality-title" data-reveal>Política de qualidade.</h2>
         <p class="lead" data-reveal style="--reveal-delay:80ms">{company.qualityPolicy}</p>
-        <ul class="certs" role="list" data-reveal style="--reveal-delay:140ms">
-          {company.certifications.map((c) => <li><strong>{c.name}</strong><span>{c.detail}</span></li>)}
-        </ul>
+        {company.certifications.length > 0 && (
+          <ul class="certs" role="list" data-reveal style="--reveal-delay:140ms">
+            {company.certifications.map((c) => <li><strong>{c.name}</strong><span>{c.detail}</span></li>)}
+          </ul>
+        )}
       </div>
     </div>
   </section>

@@ -6,16 +6,17 @@
  */
 export const company = {
   name: 'BASA Inc',
-  legalName: null as string | null, // PENDENTE: razão social
-  cnpj: null as string | null, // PENDENTE
+  legalName: 'Basa Engenharia Ltda' as string | null, // informado pela BASA em 08/12/2026
+  cnpj: '14.467.871/0001-24' as string | null,
+  // Encarregado pelo tratamento de dados pessoais (art. 41 da LGPD), informado pela BASA.
+  dpo: { name: 'Arlindo Joaquim Bueno Neto', email: 'arlindojbn@gmail.com' },
   tagline: 'Engenharia e incorporação imobiliária',
   regions: ['Goiás', 'Distrito Federal'],
   yearsLabel: 'Mais de 15 anos', // site original: "Há mais de uma década e meia"
   email: 'contato@basainc.com.br',
   phoneDisplay: '(62) 99902-1567',
   phoneHref: 'tel:+5562999021567',
-  // Número do botão de WhatsApp do site atual. PENDENTE: confirmar que é o
-  // número conectado ao atendimento da WINGS.
+  // Número do atendimento, conectado à WINGS (confirmado pela BASA em 08/12/2026).
   whatsapp: '5562999021567',
   office: {
     label: 'Edifício New Business',
@@ -28,11 +29,9 @@ export const company = {
     instagram: { handle: '@basainc', url: 'https://www.instagram.com/basainc/' },
     facebook: { label: 'Basa Inc.', url: null as string | null }, // PENDENTE: URL da página
   },
-  certifications: [
-    // Exibidas no site original como selos. PENDENTE: validar certificado vigente.
-    { name: 'ISO 9001', detail: 'Sistema de gestão da qualidade' },
-    { name: 'PBQP-H', detail: 'Programa Brasileiro da Qualidade e Produtividade do Habitat' },
-  ],
+  // ISO 9001 e PBQP-H estão VENCIDOS (BASA, 08/12/2026): o site não pode exibi-los.
+  // Quando houver certificado vigente, incluir aqui ({ name, detail }) e os selos voltam sozinhos.
+  certifications: [] as { name: string; detail: string }[],
   qualityPolicy:
     'A Basa Inc tem o compromisso de buscar a satisfação dos clientes, executando as obras com qualidade e de forma sustentável, atendendo os requisitos legais e de gestão e buscando a melhoria contínua dos processos.',
   mission:

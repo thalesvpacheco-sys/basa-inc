@@ -23,13 +23,15 @@ return [
     'BASA_RATE_WINDOW' => 600,
     'BASA_MIN_FILL_MS' => 2500,
 
-    // E-mail de notificação (opcional).
-    'BASA_MAIL_ENABLED' => 'false',
-    'BASA_MAIL_FROM' => '',            // ex.: site@basainc.com.br (caixa do próprio domínio)
-    'BASA_MAIL_TO_LEAD' => '',         // comercial (lead e investidor)
-    'BASA_MAIL_TO_TERRENO' => '',
-    'BASA_MAIL_TO_CLIENTE' => '',
-    'BASA_MAIL_TO_FORNECEDOR' => '',
+    // E-mail de notificação. Destino informado pela BASA em 08/12/2026: basa@basainc.com.br
+    // (todos os formulários). O remetente precisa ser uma caixa que exista no basainc.com.br,
+    // cujo e-mail está na HostGator da BASA: crie-a no cPanel antes de ligar.
+    'BASA_MAIL_ENABLED' => 'true',
+    'BASA_MAIL_FROM' => 'site@basainc.com.br',
+    'BASA_MAIL_TO_LEAD' => 'basa@basainc.com.br',       // lead e investidor
+    'BASA_MAIL_TO_TERRENO' => 'basa@basainc.com.br',
+    'BASA_MAIL_TO_CLIENTE' => 'basa@basainc.com.br',
+    'BASA_MAIL_TO_FORNECEDOR' => 'basa@basainc.com.br',
 
     // WINGS: manter false até receber documentação e credenciais oficiais (docs/integracoes.md).
     'WINGS_ENABLED' => 'false',

@@ -82,9 +82,11 @@ const capitulos = [
       <blockquote class="quality__quote" data-reveal>
         <p>{company.qualityPolicy}</p>
       </blockquote>
-      <ul class="quality__certs" role="list" data-reveal style="--reveal-delay:120ms">
-        {company.certifications.map((c) => <li><span>{c.name}</span><small>{c.detail}</small></li>)}
-      </ul>
+      {company.certifications.length > 0 && (
+        <ul class="quality__certs" role="list" data-reveal style="--reveal-delay:120ms">
+          {company.certifications.map((c) => <li><span>{c.name}</span><small>{c.detail}</small></li>)}
+        </ul>
+      )}
     </div>
   </section>
 
