@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "build:homologacao": "node --env-file=.env.homologacao node_modules/astro/bin/astro.mjs build --outDir ../deploy/site && node -e \"require('fs').copyFileSync('../deploy/.htaccess','../deploy/site/.htaccess')\""
+    "build:homologacao": "node --env-file=.env.homologacao node_modules/astro/bin/astro.mjs build --outDir ../deploy/site && node -e \"require('fs').copyFileSync('../deploy/.htaccess','../deploy/site/.htaccess')\"",
+    "build:producao": "node --env-file=.env.producao node_modules/astro/bin/astro.mjs build --outDir ../deploy/producao && node -e \"require('fs').copyFileSync('../deploy/.htaccess','../deploy/producao/.htaccess')\""
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
